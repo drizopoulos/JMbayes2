@@ -61,7 +61,7 @@ prepare_Data_preds <- function (object, newdataL, newdataE) {
     terms_FE_noResp <- object$model_info$terms$terms_FE_noResp
     terms_RE <- object$model_info$terms$terms_RE
     terms_Surv <- object$model_info$terms$terms_Surv_noResp
-    Xbar <- object$model_data$Xbar
+    Xbar <- lapply(object$model_data$Xbar, function (v) v * 0)
     # create model frames
     mf_FE_dataL <- lapply(terms_FE, model.frame.default, data = dataL)
     mf_RE_dataL <- lapply(terms_RE, model.frame.default, data = dataL)
@@ -398,7 +398,7 @@ prepare_DataE_preds <- function (object, newdataL, newdataE,
     #dataL <- dataL[order(idL, dataL[[time_var]]), ]
     terms_FE_noResp <- object$model_info$terms$terms_FE_noResp
     terms_RE <- object$model_info$terms$terms_RE
-    Xbar <- object$model_data$Xbar
+    Xbar <- lapply(object$model_data$Xbar, function(v) v * 0)
 
     ################################
 
