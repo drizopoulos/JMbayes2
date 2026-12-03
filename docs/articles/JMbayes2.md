@@ -86,7 +86,7 @@ summary(jointFit1)
 #> iterations per chain: 3500 
 #> burn-in per chain: 500 
 #> thinning: 1 
-#> time: 12 sec
+#> time: 16 sec
 ```
 
 The output of the [`summary()`](https://rdrr.io/r/base/summary.html)
@@ -230,7 +230,7 @@ summary(jointFit2)
 #> iterations per chain: 12000 
 #> burn-in per chain: 2000 
 #> thinning: 5 
-#> time: 1.1 min
+#> time: 1.4 min
 ```
 
 The survival submodel output now contains the estimated coefficients for
@@ -336,7 +336,7 @@ summary(jointFit3)
 #> iterations per chain: 12000 
 #> burn-in per chain: 2000 
 #> thinning: 5 
-#> time: 1.2 min
+#> time: 1.4 min
 ```
 
 As seen above, the `functional_forms` argument is a named list with

@@ -201,7 +201,7 @@ tvEC(jointFit, newdata = pbc2, Tstart = 5, Dt = 3, decision_threshold = 0.2,
 #> 
 #> Accuracy Metric for the Joint Model 'jointFit'
 #> 
-#> Estimated Expected Cost with decision threshold 0.2: 0.0867
+#> Estimated Expected Cost with decision threshold 0.2: 0.0849
 #> At time: 8
 #> For the 202 subjects at risk at time 5
 #> Number of subjects with an event in [5, 8): 28

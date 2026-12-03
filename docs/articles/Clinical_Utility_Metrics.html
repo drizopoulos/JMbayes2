@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">JMbayes2</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6-6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6-7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,7 +85,7 @@
                         <h4 data-toc-skip class="author">Arnau
 Garcia-Fernández</h4>
             
-            <h4 data-toc-skip class="date">2026-11-19</h4>
+            <h4 data-toc-skip class="date">2026-12-02</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/drizopoulos/JMbayes2/blob/HEAD/vignettes/Clinical_Utility_Metrics.Rmd" class="external-link"><code>vignettes/Clinical_Utility_Metrics.Rmd</code></a></small>
       <div class="d-none name"><code>Clinical_Utility_Metrics.Rmd</code></div>
@@ -213,7 +213,7 @@ addition we consider the decision threshold <code>c=0.3</code>.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Accuracy Metric for the Joint Model 'jm1'</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Estimated Net Benefit with decision threshold 0.3: 0.1751</span></span>
+<span><span class="co">#&gt; Estimated Net Benefit with decision threshold 0.3: 0.1714</span></span>
 <span><span class="co">#&gt; At time: 7</span></span>
 <span><span class="co">#&gt; For the 125 subjects at risk at time 4</span></span>
 <span><span class="co">#&gt; Number of subjects with an event in [4, 7): 36</span></span>
@@ -229,7 +229,7 @@ now we use the IPW approach for the metric estimation:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Accuracy Metric for the Joint Model 'jm1'</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Estimated Expected Cost with decision threshold 0.3: 0.0944</span></span>
+<span><span class="co">#&gt; Estimated Expected Cost with decision threshold 0.3: 0.1046</span></span>
 <span><span class="co">#&gt; At time: 7</span></span>
 <span><span class="co">#&gt; For the 125 subjects at risk at time 4</span></span>
 <span><span class="co">#&gt; Number of subjects with an event in [4, 7): 36</span></span>
@@ -273,7 +273,7 @@ computed.</p>
 <span><span class="co">#&gt; Accuracy Metric for the Joint Model 'jm1'</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Estimated Integrated Weighted Expected Cost</span></span>
-<span><span class="co">#&gt;  with shape parameters 18.9 and 42.7: 0.0993</span></span>
+<span><span class="co">#&gt;  with shape parameters 18.9 and 42.7: 0.1009</span></span>
 <span><span class="co">#&gt; At time: 7</span></span>
 <span><span class="co">#&gt; For the 125 subjects at risk at time 4</span></span>
 <span><span class="co">#&gt; Number of subjects with an event in [4, 7): 36</span></span>
@@ -316,7 +316,7 @@ landmark time <code>Tstart = 6</code> and prediction horizon
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Accuracy Metric for the Joint Model 'jm2'</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Estimated Net Benefit with decision threshold 0.2: 0.054</span></span>
+<span><span class="co">#&gt; Estimated Net Benefit with decision threshold 0.2: 0.0329</span></span>
 <span><span class="co">#&gt; At time: 8</span></span>
 <span><span class="co">#&gt; For the 121 subjects at risk at time 6</span></span>
 <span><span class="co">#&gt; Number of subjects with an event in [6, 8): 19</span></span>
@@ -329,7 +329,7 @@ landmark time <code>Tstart = 6</code> and prediction horizon
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Accuracy Metric for the Joint Model 'jm2'</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Estimated Expected Cost with decision threshold 0.2: 0.099</span></span>
+<span><span class="co">#&gt; Estimated Expected Cost with decision threshold 0.2: 0.1158</span></span>
 <span><span class="co">#&gt; At time: 8</span></span>
 <span><span class="co">#&gt; For the 121 subjects at risk at time 6</span></span>
 <span><span class="co">#&gt; Number of subjects with an event in [6, 8): 19</span></span>
@@ -371,7 +371,7 @@ function above. For the first joint model (the one using
 <span><span class="co">#&gt; Accuracy Metric for the Joint Model 'jm1'</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Estimated Integrated Weighted Expected Cost</span></span>
-<span><span class="co">#&gt;  with shape parameters 23.1 and 89.4: 0.0766</span></span>
+<span><span class="co">#&gt;  with shape parameters 23.1 and 89.4: 0.0816</span></span>
 <span><span class="co">#&gt; At time: 8</span></span>
 <span><span class="co">#&gt; For the 121 subjects at risk at time 6</span></span>
 <span><span class="co">#&gt; Number of subjects with an event in [6, 8): 19</span></span>

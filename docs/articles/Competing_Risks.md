@@ -171,7 +171,7 @@ summary(jFit_CR)
 #> iterations per chain: 25000 
 #> burn-in per chain: 5000 
 #> thinning: 5 
-#> time: 2.9 min
+#> time: 3.4 min
 ```
 
 ### Dynamic predictions

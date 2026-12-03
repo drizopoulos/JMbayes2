@@ -221,15 +221,15 @@ Brier_weights
 #> 
 #> Cross-Validated Prediction Error using the Library of Joint Models 'Models_folds'
 #> 
-#> Super Learning Estimated Integrated Brier score: 0.052
+#> Super Learning Estimated Integrated Brier score: 0.0532
 #> In the time interval: [6, 8)
 #> For the 166 subjects at risk at time 6
 #> Number of subjects with an event in [6, 8): 18
 #> Number of subjects with a censored time in [6, 8): 44
 #> Accounting for censoring using model-based weights
 #> 
-#> Integrated Brier score per model: 0.0609 0.0598 0.0653 0.052 0.0607
-#> Weights per model: 7e-04 5e-04 0 0.9979 9e-04
+#> Integrated Brier score per model: 0.0642 0.0623 0.0621 0.0533 0.0574
+#> Weights per model: 0 0 0 0.8699 0.1301
 #> Number of folds: 5
 ```
 
@@ -248,14 +248,14 @@ EPCE_weights
 #> 
 #> Cross-Validated Expected Predictive Cross-Entropy using the Library of Joint Models 'Models_folds'
 #> 
-#> Super Learning Estimated EPCE: 0.3466
+#> Super Learning Estimated EPCE: 0.2825
 #> In the time interval: [6, 8)
 #> For the 166 subjects at risk at time 6
 #> Number of subjects with an event in [6, 8): 18
 #> Number of subjects with a censored time in [6, 8): 44
 #> 
-#> EPCE per model: NaN 0.3902 NaN 0.3578 0.4143
-#> Weights per model: 0.1733 0.0066 0.0013 0.5764 0.2423
+#> EPCE per model: 0.3448 0.3958 0.306 0.3345 0.3594
+#> Weights per model: 0.4979 6e-04 0.3673 0.0016 0.1326
 #> Number of folds: 5
 ```
 

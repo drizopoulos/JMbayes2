@@ -199,7 +199,7 @@ tvNB(jointFit, newdata = pbc2, Tstart = 4, Dt = 3, decision_threshold = 0.3,
 #> 
 #> Accuracy Metric for the Joint Model 'jointFit'
 #> 
-#> Estimated Net Benefit with decision threshold 0.3: 0.0892
+#> Estimated Net Benefit with decision threshold 0.3: 0.0856
 #> At time: 7
 #> For the 225 subjects at risk at time 4
 #> Number of subjects with an event in [4, 7): 34

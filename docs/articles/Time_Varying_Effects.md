@@ -85,7 +85,7 @@ summary(jointFit1)
 #> iterations per chain: 3500 
 #> burn-in per chain: 500 
 #> thinning: 1 
-#> time: 15 sec
+#> time: 17 sec
 ```
 
 To specify that the association of serum bilirubin may change over time,
@@ -162,7 +162,7 @@ summary(jointFit2)
 #> iterations per chain: 7000 
 #> burn-in per chain: 1500 
 #> thinning: 1 
-#> time: 28 sec
+#> time: 33 sec
 ```
 
 The spline coefficients do not have a straightforward interpretation.

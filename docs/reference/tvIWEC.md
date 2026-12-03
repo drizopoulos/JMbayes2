@@ -236,7 +236,7 @@ tvIWEC(jointFit, newdata = pbc2, Tstart = 6, Dt = 4, mod = 0.2,
 #> Accuracy Metric for the Joint Model 'jointFit'
 #> 
 #> Estimated Integrated Weighted Expected Cost
-#>  with shape parameters 6.1 and 21.2: 0.0884
+#>  with shape parameters 6.1 and 21.2: 0.0895
 #> At time: 10
 #> For the 166 subjects at risk at time 6
 #> Number of subjects with an event in [6, 10): 33

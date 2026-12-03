@@ -65,7 +65,7 @@ summary(jmFit)
 #> iterations per chain: 6500 
 #> burn-in per chain: 1500 
 #> thinning: 1 
-#> time: 26 sec
+#> time: 28 sec
 ```
 
 The coefficient for `drugD-penicil` for the survival outcome in the
@@ -139,12 +139,12 @@ i.e.,
 
 # estimate 
 Pr1$pred[2L] - Pr0$pred[2L]
-#> [1] 0.00482517
+#> [1] -0.01892436
 
 # MCMC variability
 quantile(Pr1$mcmc[2L, ] - Pr0$mcmc[2L, ], probs = c(0.025, 0.975))
 #>       2.5%      97.5% 
-#> -0.1575568  0.1928673
+#> -0.2428519  0.1481755
 ```
 
 ### Time-varying treatments

@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">JMbayes2</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6-6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6-7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,7 +85,7 @@
                         <h4 data-toc-skip class="author">Dimitris
 Rizopoulos</h4>
             
-            <h4 data-toc-skip class="date">2026-11-19</h4>
+            <h4 data-toc-skip class="date">2026-12-02</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/drizopoulos/JMbayes2/blob/HEAD/vignettes/Dynamic_Predictions.Rmd" class="external-link"><code>vignettes/Dynamic_Predictions.Rmd</code></a></small>
       <div class="d-none name"><code>Dynamic_Predictions.Rmd</code></div>
@@ -303,162 +303,28 @@ to <code><a href="../reference/tvROC.html">tvROC()</a></code>:</p>
 <span><span class="co">#&gt; Using information up to time: 5 (202 subjects still at risk)</span></span>
 <span><span class="co">#&gt; Accounting for censoring using model-based weights</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;     cut-off      SN       SP  </span></span>
-<span><span class="co">#&gt; 1     0.000 0.00000 1.000000  </span></span>
-<span><span class="co">#&gt; 2     0.044 0.01332 0.997536  </span></span>
-<span><span class="co">#&gt; 3     0.088 0.03494 0.997536  </span></span>
-<span><span class="co">#&gt; 4     0.099 0.03494 0.991115  </span></span>
-<span><span class="co">#&gt; 5     0.103 0.05656 0.991115  </span></span>
-<span><span class="co">#&gt; 6     0.131 0.05656 0.984695  </span></span>
-<span><span class="co">#&gt; 7     0.132 0.07818 0.984695  </span></span>
-<span><span class="co">#&gt; 8     0.144 0.09980 0.984695  </span></span>
-<span><span class="co">#&gt; 9     0.155 0.11673 0.983300  </span></span>
-<span><span class="co">#&gt; 10    0.160 0.13835 0.983300  </span></span>
-<span><span class="co">#&gt; 11    0.165 0.13835 0.976879  </span></span>
-<span><span class="co">#&gt; 12    0.203 0.14958 0.973795  </span></span>
-<span><span class="co">#&gt; 13    0.215 0.17120 0.973795  </span></span>
-<span><span class="co">#&gt; 14    0.223 0.19282 0.973795  </span></span>
-<span><span class="co">#&gt; 15    0.258 0.21444 0.973795  </span></span>
-<span><span class="co">#&gt; 16    0.285 0.23606 0.973795  </span></span>
-<span><span class="co">#&gt; 17    0.296 0.24574 0.970249  </span></span>
-<span><span class="co">#&gt; 18    0.301 0.26736 0.970249  </span></span>
-<span><span class="co">#&gt; 19    0.325 0.31060 0.970249  </span></span>
-<span><span class="co">#&gt; 20    0.333 0.33222 0.970249  </span></span>
-<span><span class="co">#&gt; 21    0.334 0.33222 0.963828  </span></span>
-<span><span class="co">#&gt; 22    0.350 0.35384 0.963828  </span></span>
-<span><span class="co">#&gt; 23    0.354 0.37546 0.963828  </span></span>
-<span><span class="co">#&gt; 24    0.357 0.37637 0.957678  </span></span>
-<span><span class="co">#&gt; 25    0.389 0.39799 0.957678  </span></span>
-<span><span class="co">#&gt; 26    0.400 0.41961 0.957678  </span></span>
-<span><span class="co">#&gt; 27    0.412 0.41961 0.951258  </span></span>
-<span><span class="co">#&gt; 28    0.439 0.44123 0.951258  </span></span>
-<span><span class="co">#&gt; 29    0.475 0.46285 0.951258  </span></span>
-<span><span class="co">#&gt; 30    0.477 0.47233 0.947651  </span></span>
-<span><span class="co">#&gt; 31    0.503 0.49395 0.947651  </span></span>
-<span><span class="co">#&gt; 32    0.522 0.51557 0.947651  </span></span>
-<span><span class="co">#&gt; 33    0.529 0.53719 0.947651  </span></span>
-<span><span class="co">#&gt; 34    0.538 0.55881 0.947651  </span></span>
-<span><span class="co">#&gt; 35    0.539 0.55881 0.941230  </span></span>
-<span><span class="co">#&gt; 36    0.556 0.55881 0.934810  </span></span>
-<span><span class="co">#&gt; 37    0.577 0.55881 0.928389  </span></span>
-<span><span class="co">#&gt; 38    0.629 0.58043 0.928389  </span></span>
-<span><span class="co">#&gt; 39    0.633 0.60205 0.928389  </span></span>
-<span><span class="co">#&gt; 40    0.672 0.60205 0.921968  </span></span>
-<span><span class="co">#&gt; 41    0.674 0.60462 0.916310  </span></span>
-<span><span class="co">#&gt; 42    0.676 0.60462 0.909889  </span></span>
-<span><span class="co">#&gt; 43    0.696 0.60979 0.898585  </span></span>
-<span><span class="co">#&gt; 44    0.698 0.61011 0.892258  </span></span>
-<span><span class="co">#&gt; 45    0.699 0.63173 0.892258  </span></span>
-<span><span class="co">#&gt; 46    0.705 0.63173 0.885838  </span></span>
-<span><span class="co">#&gt; 47    0.718 0.63173 0.879417  </span></span>
-<span><span class="co">#&gt; 48    0.722 0.63617 0.874316  </span></span>
-<span><span class="co">#&gt; 49    0.734 0.64076 0.869257  </span></span>
-<span><span class="co">#&gt; 50    0.737 0.64076 0.862836  </span></span>
-<span><span class="co">#&gt; 51    0.738 0.64076 0.856416  </span></span>
-<span><span class="co">#&gt; 52    0.740 0.64076 0.849995  </span></span>
-<span><span class="co">#&gt; 53    0.747 0.64076 0.843574  </span></span>
-<span><span class="co">#&gt; 54    0.751 0.64076 0.837154  </span></span>
-<span><span class="co">#&gt; 55    0.752 0.64211 0.831136  </span></span>
-<span><span class="co">#&gt; 56    0.755 0.64211 0.824715  </span></span>
-<span><span class="co">#&gt; 57    0.758 0.66373 0.824715  </span></span>
-<span><span class="co">#&gt; 58    0.766 0.66862 0.819746  </span></span>
-<span><span class="co">#&gt; 59    0.772 0.67550 0.808946  </span></span>
-<span><span class="co">#&gt; 60    0.781 0.69712 0.796104  </span></span>
-<span><span class="co">#&gt; 61    0.783 0.69712 0.789684  </span></span>
-<span><span class="co">#&gt; 62    0.788 0.69712 0.783263  </span></span>
-<span><span class="co">#&gt; 63    0.789 0.71874 0.783263  </span></span>
-<span><span class="co">#&gt; 64    0.796 0.71921 0.770564  </span></span>
-<span><span class="co">#&gt; 65    0.798 0.72084 0.764627  </span></span>
-<span><span class="co">#&gt; 66    0.810 0.72447 0.759284  </span></span>
-<span><span class="co">#&gt; 67    0.814 0.72447 0.752863  </span></span>
-<span><span class="co">#&gt; 68    0.825 0.74828 0.747092  </span></span>
-<span><span class="co">#&gt; 69    0.830 0.74891 0.740859  </span></span>
-<span><span class="co">#&gt; 70    0.835 0.74891 0.734439  </span></span>
-<span><span class="co">#&gt; 71    0.839 0.75320 0.722871  </span></span>
-<span><span class="co">#&gt; 72    0.842 0.75320 0.710029  </span></span>
-<span><span class="co">#&gt; 73    0.845 0.77482 0.710029  </span></span>
-<span><span class="co">#&gt; 74    0.851 0.77754 0.704416  </span></span>
-<span><span class="co">#&gt; 75    0.855 0.77754 0.697995  </span></span>
-<span><span class="co">#&gt; 76    0.856 0.77754 0.691575  </span></span>
-<span><span class="co">#&gt; 77    0.860 0.77754 0.685154  </span></span>
-<span><span class="co">#&gt; 78    0.866 0.77810 0.678901  </span></span>
-<span><span class="co">#&gt; 79    0.867 0.79972 0.678901  </span></span>
-<span><span class="co">#&gt; 80    0.876 0.80077 0.672790  </span></span>
-<span><span class="co">#&gt; 81    0.877 0.80077 0.666370  </span></span>
-<span><span class="co">#&gt; 82    0.880 0.80077 0.659949  </span></span>
-<span><span class="co">#&gt; 83    0.886 0.80446 0.648206  </span></span>
-<span><span class="co">#&gt; 84    0.890 0.80446 0.641785  </span></span>
-<span><span class="co">#&gt; 85    0.891 0.80446 0.635364  </span></span>
-<span><span class="co">#&gt; 86    0.893 0.80711 0.610468  </span></span>
-<span><span class="co">#&gt; 87    0.895 0.80899 0.604605  </span></span>
-<span><span class="co">#&gt; 88    0.896 0.80899 0.598184  </span></span>
-<span><span class="co">#&gt; 89    0.898 0.80956 0.591933  </span></span>
-<span><span class="co">#&gt; 90    0.902 0.83118 0.591933  </span></span>
-<span><span class="co">#&gt; 91    0.903 0.83254 0.585917  </span></span>
-<span><span class="co">#&gt; 92    0.904 0.83409 0.579956  </span></span>
-<span><span class="co">#&gt; 93    0.905 0.83409 0.573535  </span></span>
-<span><span class="co">#&gt; 94    0.909 0.83568 0.567586  </span></span>
-<span><span class="co">#&gt; 95    0.910 0.83568 0.548324  </span></span>
-<span><span class="co">#&gt; 96    0.911 0.83568 0.535483  </span></span>
-<span><span class="co">#&gt; 97    0.912 0.85730 0.535483  </span></span>
-<span><span class="co">#&gt; 98    0.913 0.85892 0.529545  </span></span>
-<span><span class="co">#&gt; 99    0.916 0.85957 0.523314  </span></span>
-<span><span class="co">#&gt; 100   0.919 0.88119 0.523314  </span></span>
-<span><span class="co">#&gt; 101   0.920 0.88119 0.516894  </span></span>
-<span><span class="co">#&gt; 102   0.921 0.88385 0.504844  </span></span>
-<span><span class="co">#&gt; 103   0.924 0.88385 0.498423  </span></span>
-<span><span class="co">#&gt; 104   0.925 0.88385 0.485582  </span></span>
-<span><span class="co">#&gt; 105   0.926 0.88385 0.479161  </span></span>
-<span><span class="co">#&gt; 106   0.927 0.90553 0.466337  </span></span>
-<span><span class="co">#&gt; 107   0.929 0.90553 0.447075  </span></span>
-<span><span class="co">#&gt; 108   0.930 0.90553 0.440654  </span></span>
-<span><span class="co">#&gt; 109   0.931 0.90553 0.427813  </span></span>
-<span><span class="co">#&gt; 110   0.932 0.90553 0.421392  </span></span>
-<span><span class="co">#&gt; 111   0.933 0.90618 0.402322  </span></span>
-<span><span class="co">#&gt; 112   0.937 0.90618 0.395902  </span></span>
-<span><span class="co">#&gt; 113   0.938 0.90618 0.389481  </span></span>
-<span><span class="co">#&gt; 114   0.939 0.90618 0.383060  </span></span>
-<span><span class="co">#&gt; 115   0.941 0.90618 0.376640  </span></span>
-<span><span class="co">#&gt; 116   0.942 0.90618 0.370219  </span></span>
-<span><span class="co">#&gt; 117   0.945 0.90618 0.363798  </span></span>
-<span><span class="co">#&gt; 118   0.946 0.92814 0.357480  </span></span>
-<span><span class="co">#&gt; 119   0.947 0.92814 0.351059  </span></span>
-<span><span class="co">#&gt; 120   0.948 0.95041 0.331991  </span></span>
-<span><span class="co">#&gt; 121   0.949 0.95083 0.319274  </span></span>
-<span><span class="co">#&gt; 122   0.951 0.95083 0.312853  </span></span>
-<span><span class="co">#&gt; 123   0.952 0.95092 0.300039  </span></span>
-<span><span class="co">#&gt; 124   0.953 0.95130 0.293729  </span></span>
-<span><span class="co">#&gt; 125   0.954 0.97345 0.287466  </span></span>
-<span><span class="co">#&gt; 126   0.956 0.97345 0.281045  </span></span>
-<span><span class="co">#&gt; 127   0.957 0.97552 0.262398  </span></span>
-<span><span class="co">#&gt; 128   0.958 0.97552 0.249557  </span></span>
-<span><span class="co">#&gt; 129   0.960 0.97552 0.243136  </span></span>
-<span><span class="co">#&gt; 130   0.961 0.97578 0.223951  </span></span>
-<span><span class="co">#&gt; 131   0.962 0.97578 0.211110  </span></span>
-<span><span class="co">#&gt; 132   0.963 0.97688 0.198596  </span></span>
-<span><span class="co">#&gt; 133   0.964 0.97688 0.192175  </span></span>
-<span><span class="co">#&gt; 134   0.965 0.97747 0.185929  </span></span>
-<span><span class="co">#&gt; 135   0.966 0.97747 0.173088  </span></span>
-<span><span class="co">#&gt; 136   0.967 0.97795 0.160390  </span></span>
-<span><span class="co">#&gt; 137   0.968 0.97795 0.147548  </span></span>
-<span><span class="co">#&gt; 138   0.971 0.97795 0.141128  </span></span>
-<span><span class="co">#&gt; 139   0.972 0.97801 0.121884  </span></span>
-<span><span class="co">#&gt; 140   0.975 0.97801 0.115464  </span></span>
-<span><span class="co">#&gt; 141   0.976 0.97801 0.109043  </span></span>
-<span><span class="co">#&gt; 142   0.977 0.97801 0.102622  </span></span>
-<span><span class="co">#&gt; 143   0.978 0.97801 0.096202  </span></span>
-<span><span class="co">#&gt; 144   0.979 0.97801 0.089781  </span></span>
-<span><span class="co">#&gt; 145   0.980 0.97801 0.083360  </span></span>
-<span><span class="co">#&gt; 146   0.981 0.97801 0.076940  </span></span>
-<span><span class="co">#&gt; 147   0.982 0.97801 0.070519  </span></span>
-<span><span class="co">#&gt; 148   0.984 0.97803 0.057682  </span></span>
-<span><span class="co">#&gt; 149   0.985 0.97825 0.051327  </span></span>
-<span><span class="co">#&gt; 150   0.986 0.97825 0.044907  </span></span>
-<span><span class="co">#&gt; 151   0.987 0.99987 0.032065  </span></span>
-<span><span class="co">#&gt; 152   0.988 0.99990 0.019233  </span></span>
-<span><span class="co">#&gt; 153   0.990 0.99990 0.012813  </span></span>
-<span><span class="co">#&gt; 154   0.992 0.99990 0.006392  </span></span>
-<span><span class="co">#&gt; 155   0.994 1.00000 0.000000</span></span></code></pre></div>
+<span><span class="co">#&gt;     cut-off     SN      SP  </span></span>
+<span><span class="co">#&gt; 1     0.000 0.0000 1.00000  </span></span>
+<span><span class="co">#&gt; 9     0.124 0.1120 0.98301  </span></span>
+<span><span class="co">#&gt; 17    0.249 0.2576 0.97651  </span></span>
+<span><span class="co">#&gt; 25    0.337 0.4072 0.96476  </span></span>
+<span><span class="co">#&gt; 33    0.489 0.5336 0.95227  </span></span>
+<span><span class="co">#&gt; 41    0.651 0.6226 0.92160  </span></span>
+<span><span class="co">#&gt; 45    0.661 0.6434 0.90861 *</span></span>
+<span><span class="co">#&gt; 49    0.680 0.6468 0.88369  </span></span>
+<span><span class="co">#&gt; 57    0.713 0.6668 0.83794  </span></span>
+<span><span class="co">#&gt; 65    0.750 0.6823 0.79082  </span></span>
+<span><span class="co">#&gt; 73    0.812 0.7463 0.74582  </span></span>
+<span><span class="co">#&gt; 80    0.838 0.7720 0.70839  </span></span>
+<span><span class="co">#&gt; 88    0.871 0.8084 0.65480  </span></span>
+<span><span class="co">#&gt; 96    0.897 0.8172 0.57308  </span></span>
+<span><span class="co">#&gt; 104   0.912 0.8672 0.51073  </span></span>
+<span><span class="co">#&gt; 112   0.928 0.8887 0.42652  </span></span>
+<span><span class="co">#&gt; 120   0.940 0.9524 0.36194  </span></span>
+<span><span class="co">#&gt; 128   0.954 0.9764 0.26549  </span></span>
+<span><span class="co">#&gt; 136   0.965 0.9783 0.18162  </span></span>
+<span><span class="co">#&gt; 144   0.979 0.9788 0.09083  </span></span>
+<span><span class="co">#&gt; 152   0.994 1.0000 0.00000</span></span></code></pre></div>
 <p>In the first line we define the event indicator as we did in the
 <code>pbc2.id</code> data.frame. The cut-point with the asterisk on the
 right maximizes the <a href="https://en.wikipedia.org/wiki/Youden%27s_J_statistic" class="external-link">Youden’s
@@ -472,7 +338,7 @@ index</a>. To depict the ROC curve, we use the corresponding
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Time-dependent AUC for the Joint Model jointFit</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Estimated AUC:  0.8188</span></span>
+<span><span class="co">#&gt; Estimated AUC:  0.8244</span></span>
 <span><span class="co">#&gt; At time: 8</span></span>
 <span><span class="co">#&gt; Using information up to time: 5 (202 subjects still at risk)</span></span>
 <span><span class="co">#&gt; Accounting for censoring using model-based weights</span></span></code></pre></div>
@@ -514,7 +380,7 @@ can also calculate metrics for the accuracy of predictions:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/calibration_plot.html">calibration_metrics</a></span><span class="op">(</span><span class="va">jointFit</span>, <span class="va">pbc2</span>, Tstart <span class="op">=</span> <span class="fl">5</span>, Dt <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        ICI        E50        E90 </span></span>
-<span><span class="co">#&gt; 0.03197869 0.02756373 0.04542953</span></span></code></pre></div>
+<span><span class="co">#&gt; 0.02927189 0.02287159 0.07561525</span></span></code></pre></div>
 <p>The ICI is the mean absolute difference between the observed and
 predicted probabilities, E50 is the median absolute difference, and E90
 is the 90% percentile of the absolute differences. Finally, we calculate
@@ -541,7 +407,7 @@ rule:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Prediction Error for the Joint Model 'jointFit'</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Estimated Integrated Brier score: 0.0833</span></span>
+<span><span class="co">#&gt; Estimated Integrated Brier score: 0.0842</span></span>
 <span><span class="co">#&gt; In the time interval: [5, 8)</span></span>
 <span><span class="co">#&gt; For the 202 subjects at risk at time 5</span></span>
 <span><span class="co">#&gt; Number of subjects with an event in [5, 8): 40</span></span>
@@ -569,7 +435,7 @@ the censoring distribution (however, see the note below):</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Prediction Error for the Joint Model 'jointFit'</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Estimated Integrated Brier score: 0.0844</span></span>
+<span><span class="co">#&gt; Estimated Integrated Brier score: 0.0837</span></span>
 <span><span class="co">#&gt; In the time interval: [5, 8)</span></span>
 <span><span class="co">#&gt; For the 202 subjects at risk at time 5</span></span>
 <span><span class="co">#&gt; Number of subjects with an event in [5, 8): 40</span></span>
@@ -692,7 +558,7 @@ average of the estimated Brier scores in the testing datasets:</p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">average_Brier</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">Brier_per_fold</span>, <span class="st">"[["</span>, <span class="st">"Brier"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">average_Brier</span></span>
-<span><span class="co">#&gt; [1] 0.08688216</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.08702336</span></span></code></pre></div>
 <p>The calculation of the cross-validated estimate of the AUC at
 follow-up year 5 and for a window of 3 years proceeds similarly:</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
@@ -709,7 +575,7 @@ follow-up year 5 and for a window of 3 years proceeds similarly:</p>
 <span></span>
 <span><span class="va">average_AUC</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">AUC_per_fold</span>, <span class="st">"[["</span>, <span class="st">"auc"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">average_AUC</span></span>
-<span><span class="co">#&gt; [1] 0.817337</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.823294</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="bootstrap">Bootstrap<a class="anchor" aria-label="anchor" href="#bootstrap"></a>
@@ -764,7 +630,7 @@ performance obtained in the original dataset and the estimates from the
 Bootstrap samples to reduce the upward bias:</p>
 <div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fl">0.368</span> <span class="op">*</span> <span class="va">Brier_original</span><span class="op">$</span><span class="va">Brier</span> <span class="op">+</span> <span class="fl">0.632</span> <span class="op">*</span> <span class="va">average_Brier_bootSamples</span></span>
-<span><span class="co">#&gt; [1] 0.08202122</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.0824129</span></span></code></pre></div>
 <p>We perform the same calculations also for the AUC:</p>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu">parallel</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/parallel/makeCluster.html" class="external-link">makeCluster</a></span><span class="op">(</span><span class="fl">10L</span><span class="op">)</span></span>
@@ -778,7 +644,7 @@ Bootstrap samples to reduce the upward bias:</p>
 <span><span class="va">AUC_original</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tvAUC.html">tvAUC</a></span><span class="op">(</span><span class="va">jointFit</span>, newdata <span class="op">=</span> <span class="va">pbc2</span>, Tstart <span class="op">=</span> <span class="va">t0</span>, Dt <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fl">0.368</span> <span class="op">*</span> <span class="va">AUC_original</span><span class="op">$</span><span class="va">auc</span> <span class="op">+</span> <span class="fl">0.632</span> <span class="op">*</span> <span class="va">average_AUC_bootSamples</span></span>
-<span><span class="co">#&gt; [1] 0.8144799</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.8211497</span></span></code></pre></div>
 <p>A 95% confidence interval for the AUC in the original sample can be
 derived by calculating the AUC in the Bootstrap training samples,
 i.e.,</p>
@@ -799,7 +665,7 @@ i.e.,</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  Time-dependent AUC for the Joint Model jointFit</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Estimated AUC:  0.8178</span></span>
+<span><span class="co">#&gt; Estimated AUC:  0.8227</span></span>
 <span><span class="co">#&gt; At time: 8</span></span>
 <span><span class="co">#&gt; Using information up to time: 5 (202 subjects still at risk)</span></span>
 <span><span class="co">#&gt; Accounting for censoring using model-based weights</span></span>
@@ -807,7 +673,7 @@ i.e.,</p>
 <span><span class="co"># 95% Bootstrap CI</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="va">AUC_per_bootSample_training</span>, probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.025</span>, <span class="fl">0.975</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      2.5%     97.5% </span></span>
-<span><span class="co">#&gt; 0.7714136 0.8373936</span></span></code></pre></div>
+<span><span class="co">#&gt; 0.7733559 0.8485963</span></span></code></pre></div>
 </div>
 </div>
 </div>

@@ -136,7 +136,7 @@ tvNB(jm1, newdata = pbc2, Tstart = 4, Dt = 3, decision_threshold = 0.3)
 #> 
 #> Accuracy Metric for the Joint Model 'jm1'
 #> 
-#> Estimated Net Benefit with decision threshold 0.3: 0.1751
+#> Estimated Net Benefit with decision threshold 0.3: 0.1714
 #> At time: 7
 #> For the 125 subjects at risk at time 4
 #> Number of subjects with an event in [4, 7): 36
@@ -156,7 +156,7 @@ tvEC(jm1, newdata = pbc2, Tstart = 4, Dt = 3, decision_threshold = 0.3,
 #> 
 #> Accuracy Metric for the Joint Model 'jm1'
 #> 
-#> Estimated Expected Cost with decision threshold 0.3: 0.0944
+#> Estimated Expected Cost with decision threshold 0.3: 0.1046
 #> At time: 7
 #> For the 125 subjects at risk at time 4
 #> Number of subjects with an event in [4, 7): 36
@@ -208,7 +208,7 @@ tvIWEC(jm1, newdata = pbc2, Tstart = 4, Dt = 3,
 #> Accuracy Metric for the Joint Model 'jm1'
 #> 
 #> Estimated Integrated Weighted Expected Cost
-#>  with shape parameters 18.9 and 42.7: 0.0993
+#>  with shape parameters 18.9 and 42.7: 0.1009
 #> At time: 7
 #> For the 125 subjects at risk at time 4
 #> Number of subjects with an event in [4, 7): 36
@@ -267,7 +267,7 @@ tvNB(jm2, newdata = pbc2, Tstart = 6, Thoriz = 8,
 #> 
 #> Accuracy Metric for the Joint Model 'jm2'
 #> 
-#> Estimated Net Benefit with decision threshold 0.2: 0.054
+#> Estimated Net Benefit with decision threshold 0.2: 0.0329
 #> At time: 8
 #> For the 121 subjects at risk at time 6
 #> Number of subjects with an event in [6, 8): 19
@@ -280,7 +280,7 @@ tvEC(jm2, newdata = pbc2, Tstart = 6, Thoriz = 8,
 #> 
 #> Accuracy Metric for the Joint Model 'jm2'
 #> 
-#> Estimated Expected Cost with decision threshold 0.2: 0.099
+#> Estimated Expected Cost with decision threshold 0.2: 0.1158
 #> At time: 8
 #> For the 121 subjects at risk at time 6
 #> Number of subjects with an event in [6, 8): 19
@@ -328,7 +328,7 @@ tvIWEC(jm1, newdata = pbc2, Tstart = 6, Thoriz = 8,
 #> Accuracy Metric for the Joint Model 'jm1'
 #> 
 #> Estimated Integrated Weighted Expected Cost
-#>  with shape parameters 23.1 and 89.4: 0.0766
+#>  with shape parameters 23.1 and 89.4: 0.0816
 #> At time: 8
 #> For the 121 subjects at risk at time 6
 #> Number of subjects with an event in [6, 8): 19

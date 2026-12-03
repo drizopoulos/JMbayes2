@@ -225,7 +225,7 @@ summary(jm_ms_model)
 #> iterations per chain: 7000 
 #> burn-in per chain: 1500 
 #> thinning: 1 
-#> time: 1.2 min
+#> time: 1.3 min
 ```
 
 which differs from a default call to

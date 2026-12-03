@@ -402,7 +402,7 @@ summary(jm_fit)
 #> iterations per chain: 12000 
 #> burn-in per chain: 5000 
 #> thinning: 1 
-#> time: 3 min
+#> time: 3.3 min
 ```
 
 One can find the association parameters between the underlying value of
