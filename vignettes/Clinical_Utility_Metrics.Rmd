@@ -279,12 +279,10 @@ sfit_cens <- summary(survfit(CoxFit, newdata = pbc2.id[ind_censoring, ]),
                      times = pbc2.id$years[ind_censoring])
 
 preds_MB <- rep(NA, length(pbc2.id$years))
-preds_MB[ind_censoring] <- 
-    1.0 - (as.matrix(sfit2_8$surv)[1L, ] / as.matrix(sfit_cens$surv)[1L, ])
-
-tvIWEC(predictions, Time = pbc2.id$years, event = pbc2.id$event, 
-       LT_Time = pbc2.id$lt, Tstart = 5, Dt = 3, type_weights = "model-based", 
-       preds_MB = preds_MB, mod = 0.33, interv = c(0.125, 0.46), mass = 0.7)
+preds_MB[ind_censoring] <- 1.0 - as.numeric(as.matrix(sfit2_8$surv)[1L, ] / diag(as.matrix(sfit_cens$surv)))
+tvIWEC(predictions, Time = pbc2.id$years, event = pbc2.id$event, LT_Time = pbc2.id$lt, 
+       Tstart = 5, Dt = 3, type_weights = "model-based", preds_MB = preds_MB,
+       mod = 0.33, interv = c(0.125, 0.46), mass = 0.7)
 ```
 
 To clarify the explanation regarding the `preds_MB` argument: we need to provide a vector that matches the length of the `Time`, `event`, and `LT_Time vectors`. This new vector should contain `NA` values for all entries, except for those corresponding to censored individuals, which should hold the model-based weights.

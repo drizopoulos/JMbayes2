@@ -15,21 +15,21 @@ Computes estimates of the net benefit or (weighted) expected cost over a grid of
 decision_curves(object, \dots)
 
 \method{decision_curves}{default}(object, Time, event, LT_Time = NULL, Tstart,
-                decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 51),
+                decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 500),
                 type = c("EC", "weightedEC", "NB"),
                 shape1 = NULL, shape2 = NULL, mod = NULL, interv = NULL, mass = 0.95,
                 Thoriz = NULL, Dt = NULL, type_weights = c("model-based", "IPCW"),
                 preds_MB = NULL, opt_interv = c(1, 500), \dots)
 
 \method{decision_curves}{jm}(object, newdata, Tstart,
-                decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 51),
+                decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 500),
                 type = c("EC", "weightedEC", "NB"),
                 shape1 = NULL, shape2 = NULL, mod = NULL, interv = NULL, mass = 0.95,
                 Thoriz = NULL, Dt = NULL,
                 type_weights = c("model-based", "IPCW"), opt_interv = c(1, 500), \dots)
 
 \method{decision_curves}{coxph}(object, newdata, Tstart,
-                decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 51),
+                decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 500),
                 type = c("EC", "weightedEC", "NB"),
                 shape1 = NULL, shape2 = NULL, mod = NULL, interv = NULL, mass = 0.95,
                 Thoriz = NULL, Dt = NULL, type_weights = c("model-based", "IPCW"),

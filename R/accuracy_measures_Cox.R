@@ -37,18 +37,17 @@ tvROC.coxph <-
     Check <- outer(qi_u_t, thrs, "<")
     if (type_weights == "model-based") {
         # subjects who died before Thoriz
-        ind1 <- Time < Thoriz & event == 1
+        ind1 <- Time <= Thoriz & event == 1
         # subjects who were censored in the interval (Tstart, Thoriz)
-        ind2 <- Time < Thoriz & event == 0
+        ind2 <- Time <= Thoriz & event == 0
         ind <- ind1 | ind2
         if (any(ind2)) {
             sfit_cens <- summary(survfit(object, newdata = newdata[ind2, ]),
                              times = Time[ind2])
             sfit2 <- summary(survfit(object, newdata = newdata[ind2, ]),
                              times = Thoriz)
-            pi_u_t <- 1.0 - (as.matrix(sfit2$surv)[1L, ] / as.matrix(sfit_cens$surv)[1L, ])
-            nams <- names(ind2[ind2])
-            ind[nams] <- ind[nams] * pi_u_t[nams]
+            pi_u_t <- 1.0 - as.numeric(as.matrix(sfit2$surv)[1L, ] / diag(as.matrix(sfit_cens$surv)))
+            ind[ind2] <- pi_u_t
         }
         # calculate sensitivity and specificity
         nTP <- colSums(Check * c(ind))
@@ -58,7 +57,7 @@ tvROC.coxph <-
         nTN <- sum(1 - ind) - nFP
         FP <- nFP / sum(1 - ind)
     } else {
-        ind1 <- Time < Thoriz & event == 1
+        ind1 <- Time <= Thoriz & event == 1
         ind2 <- Time > Thoriz
         nFP <- colSums(Check * c(ind2))
         nTN <- sum(ind2) - nFP
@@ -68,9 +67,9 @@ tvROC.coxph <-
         weights <- numeric(length(Time))
         ss <- summary(censoring_dist, times = Time[ind1])
         weights[ind1] <- 1 / ss$surv[match(ss$time, Time[ind1])]
-        nTP <- colSums(Check[ind1, , drop = FALSE] / weights[ind1])
-        nFN <- sum(1 / weights[ind1]) - nTP
-        TP <- nTP / sum(1 / weights[ind1])
+        nTP <- colSums(Check[ind1, , drop = FALSE] * weights[ind1])
+        nFN <- sum(weights[ind1]) - nTP
+        TP <- nTP / sum(weights[ind1])
     }
     f1score <- 2 * nTP / (2 * nTP + nFN + nFP)
     F1score <- median(thrs[f1score == max(f1score)])
@@ -155,11 +154,11 @@ tvBrier.coxph <- function (object, newdata, Tstart, Thoriz = NULL, Dt = NULL,
         sfit <- summary(survfit(object, newdata = newdata), times = Thoriz)
         pi_u_t <- 1.0 - (as.matrix(sfit$surv)[1L, ] / as.matrix(sfit0$surv)[1L, ])
         # subjects who had the event before Thoriz
-        ind1 <- Time < Thoriz & event == 1
+        ind1 <- Time <= Thoriz & event == 1
         # subjects who had the event after Thoriz
         ind2 <- Time > Thoriz
         # subjects who were censored in the interval (Tstart, Thoriz)
-        ind3 <- Time < Thoriz & event == 0
+        ind3 <- Time <= Thoriz & event == 0
         if (sum(ind1) < 5) {
             warning("there are fewer than 5 subjects with an event in the interval [",
                     Tstart, ", ", Thoriz, ").\n")
@@ -177,7 +176,7 @@ tvBrier.coxph <- function (object, newdata, Tstart, Thoriz = NULL, Dt = NULL,
                                  times = Thoriz)
                 sfit_cens <- summary(survfit(object, newdata = newdata[ind3, ]),
                                  times = Time[ind3])
-                1.0 - (as.matrix(sfit2$surv)[1L, ] / as.matrix(sfit_cens$surv)[1L, ] )
+                1.0 - as.numeric(as.matrix(sfit2$surv)[1L, ] / diag(as.matrix(sfit_cens$surv)))
             }
         }
         brier_fun(pi_u_t, type_weights, weights, ind1, ind2, ind3)
@@ -246,8 +245,8 @@ calibration_plot.coxph <-
     probs_grid <- data.frame(preds = seq(qs[1L], qs[2L], length.out = 101L))
     ss <- summary(survfit(cal_Cox, newdata = probs_grid), times = Thoriz)
     obs <- 1 - c(ss$surv)
-    low <- 1 - c(ss$low)
-    upp <- 1 - c(ss$upp)
+    low <- 1 - c(ss$upp)
+    upp <- 1 - c(ss$low)
     obs_pi_u_t <- 1 - c(summary(survfit(cal_Cox, newdata = cal_DF),
                                 times = Thoriz)$surv)
     preds <- probs_grid$preds
@@ -282,6 +281,7 @@ tvMetric.coxph <- function (object, newdata, Tstart,
                             decision_threshold = NULL, Thoriz = NULL, Dt = NULL,
                             type_weights = c("model-based", "IPCW"),
                             opt_interv = c(1, 500), name_model = NULL, ...) {
+  metric <- match.arg(metric)
   if (!inherits(object, "coxph"))
     stop("Use only with 'coxph' objects.\n")
   if (!is.data.frame(newdata) || nrow(newdata) == 0)
@@ -366,7 +366,7 @@ tvMetric.coxph <- function (object, newdata, Tstart,
                        times = Thoriz)
       sfit_cens <- summary(survfit(object, newdata = newdata[ind3, ]),
                            times = Time[ind3])
-      w_MB[ind3] <- 1.0 - (as.matrix(sfit2$surv)[1L, ] / as.matrix(sfit_cens$surv)[1L, ])
+      w_MB[ind3] <- 1.0 - as.numeric(as.matrix(sfit2$surv)[1L, ] / diag(as.matrix(sfit_cens$surv)))
     }
   }
   out <- tvMetric.default(pi_u_t, Time, event, LT_Time = Time0, Tstart = Tstart,
@@ -451,8 +451,8 @@ tvEC.coxph <- function(object, newdata, Tstart,
 
 
 decision_curves.coxph <-
-  function (object, newdata, Tstart,
-            decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 51),
+  function (object, newdata, Tstart, 
+            decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 500),
             type = c("EC", "weightedEC", "NB"),
             shape1 = NULL, shape2 = NULL, mod = NULL, interv = NULL, mass = 0.95,
             Thoriz = NULL, Dt = NULL, type_weights = c("model-based", "IPCW"),
@@ -512,24 +512,24 @@ decision_curves.coxph <-
     }
     newdata <- as.data.frame(newdata)
     type_censoring <- attr(object$y, "type")
-    ind_strata <- attr(object$terms, "specials")$strata #!
+    ind_strata <- attr(object$terms, "specials")$strata 
     ## with the current implementation left-truncated and right-censored data cannot
     ## be used with stratified Cox model
-    LT_MS <- (type_censoring == "counting") & is.null(ind_strata) #!
-    if (!(type_censoring %in% c("right", "counting")) | !is.null(ind_strata)) #!
-      stop("'decision_curves()' currently only works for (possibly left truncated) right censored data. It is not currently compatible with stratified Cox models.") #!
+    LT_MS <- (type_censoring == "counting") & is.null(ind_strata)  
+    if (!(type_censoring %in% c("right", "counting")) | !is.null(ind_strata)) 
+      stop("'decision_curves()' currently only works for (possibly left truncated) right censored data. It is not currently compatible with stratified Cox models.") 
     type_weights <- match.arg(type_weights)
     Tstart <- Tstart + 1e-06
     Thoriz <- Thoriz + 1e-06
     mframe <- model.frame(object$terms, data = newdata)
     Y <- model.response(mframe)
-    Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop'] #!
-    Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start'] #!
+    Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop'] 
+    Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start'] 
     newdata <- newdata[Time >= Tstart & Time0 <= Tstart, ]
     mframe <- model.frame(object$terms, data = newdata)
     Y <- model.response(mframe)
-    Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop'] #!
-    Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start'] #!
+    Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop'] 
+    Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start'] 
     event <- Y[, 'status']
     if(type == "NB"){
       loss <- function(pi, di, c) as.numeric(pi > c) * (di - ((1 - di) * (c)) / (1-c))
@@ -547,11 +547,11 @@ decision_curves.coxph <-
       # number of subjects ar risk
       nr <- length(Time)
       # subjects who had the event before Thoriz
-      ind1 <- Time < Thoriz & event == 1
+      ind1 <- Time <= Thoriz & event == 1
       # subjects who had the event after Thoriz
       ind2 <- Time > Thoriz
       # subjects who were censored in the interval (Tstart, Thoriz)
-      ind3 <- Time < Thoriz & event == 0
+      ind3 <- Time <= Thoriz & event == 0
       if (sum(ind1) < 5) {
         warning("there are fewer than 5 subjects with an event in the interval [",
                 Tstart, ", ", Thoriz, ").\n")
@@ -577,7 +577,7 @@ decision_curves.coxph <-
                            times = Thoriz)
           sfit_cens <- summary(survfit(object, newdata = newdata[ind3, ]),
                                times = Time[ind3])
-          weights <- 1.0 - (as.matrix(sfit2$surv)[1L, ] / as.matrix(sfit_cens$surv)[1L, ] )
+          weights <- 1.0 - as.numeric(as.matrix(sfit2$surv)[1L, ] / diag(as.matrix(sfit_cens$surv)))
           preds_MB[ind3] <- weights
         }
         res <- list(3)
