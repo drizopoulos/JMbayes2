@@ -81,9 +81,9 @@ tvROC.jm <- function (object, newdata, Tstart, Thoriz = NULL, Dt = NULL,
   # outer(qi_u_t, thrs, "<")
   if (type_weights == "model-based") {
     # subjects who died before Thoriz
-    ind1 <- Time < Thoriz & event == 1
+    ind1 <- Time <= Thoriz & event == 1
     # subjects who were censored in the interval (Tstart, Thoriz)
-    ind2 <- Time < Thoriz & event == 0
+    ind2 <- Time <= Thoriz & event == 0
     ind <- ind1 | ind2
     if (any(ind2)) {
       nams <- names(ind2[ind2])
@@ -110,7 +110,7 @@ tvROC.jm <- function (object, newdata, Tstart, Thoriz = NULL, Dt = NULL,
     nTN <- sum(1 - ind) - nFP
     FP <- nFP / sum(1 - ind)
   } else {
-    ind1 <- Time < Thoriz & event == 1
+    ind1 <- Time <= Thoriz & event == 1
     ind2 <- Time > Thoriz
     nfp <- lapply(Check, function (x) colSums(x * c(ind2)))
     fp <- lapply(nfp, function (x) x / sum(ind2))
@@ -123,12 +123,11 @@ tvROC.jm <- function (object, newdata, Tstart, Thoriz = NULL, Dt = NULL,
     weights <- numeric(length(Time))
     ss <- summary(censoring_dist, times = Time[ind1])
     weights[ind1] <- 1 / ss$surv[match(ss$time, Time[ind1])]
-    ntp <- lapply(Check, function (x) colSums(x[ind1, , drop = FALSE] / weights[ind1]))
-    tp <- lapply(ntp, function (x) x /  sum(1 / weights[ind1]))
-    #nTP <- rowMeans(do.call("cbind", ntp))
-    nTP <- colSums(Check_mean[ind1, , drop = FALSE] / weights[ind1])
-    nFN <- sum(1 / weights[ind1]) - nTP
-    TP <- nTP / sum(1 / weights[ind1])
+    ntp <- lapply(Check, function (x) colSums(x[ind1, , drop = FALSE] * weights[ind1]))
+    tp <- lapply(ntp, function (x) x /  sum(weights[ind1]))
+    nTP <- colSums(Check_mean[ind1, , drop = FALSE] * weights[ind1])
+    nFN <- sum(weights[ind1]) - nTP
+    TP <- nTP / sum(weights[ind1])
   }
   f1score <- 2 * nTP / (2 * nTP + nFN + nFP)
   F1score <- median(thrs[f1score == max(f1score)])
@@ -350,8 +349,8 @@ calibration_plot.jm <- function (object, newdata, Tstart, Thoriz = NULL,
     probs_grid <- data.frame(preds = seq(qs[1L], qs[2L], length.out = 101L))
     ss <- summary(survfit(cal_Cox, newdata = probs_grid), times = Thoriz)
     obs <- 1 - c(ss$surv)
-    low <- 1 - c(ss$low)
-    upp <- 1 - c(ss$upp)
+    low <- 1 - c(ss$upp)
+    upp <- 1 - c(ss$low)
     obs_pi_u_t <- 1 - c(summary(survfit(cal_Cox, newdata = cal_DF),
                                 times = Thoriz)$surv)
     preds <- probs_grid$preds
@@ -500,11 +499,11 @@ tvEPCE <- function (object, newdata, Tstart, Thoriz = NULL, Dt = NULL,
         newdataE[[id_var]] <- newdataE[[id_var]][, drop = TRUE]
     } else newdataE <- NULL
     # subjects who had the event before Thoriz
-    ind1 <- Time < Thoriz & event == 1
+    ind1 <- Time <= Thoriz & event == 1
     # subjects who had the event after Thoriz
     ind2 <- Time > Thoriz
     # subjects who were censored in the interval (Tstart, Thoriz)
-    ind3 <- Time < Thoriz & event == 0
+    ind3 <- Time <= Thoriz & event == 0
     if (sum(ind1) < 5) {
         warning("there are fewer than 5 subjects with an event in the interval [",
                 Tstart, ", ", Thoriz, ").\n")
@@ -920,11 +919,11 @@ tvBrier.jm <-
       } else newdataE2 <- NULL
 
       # subjects who had the event before Thoriz
-      ind1 <- Time < Thoriz & event == 1
+      ind1 <- Time <= Thoriz & event == 1
       # subjects who had the event after Thoriz
       ind2 <- Time > Thoriz
       # subjects who were censored in the interval (Tstart, Thoriz)
-      ind3 <- Time < Thoriz & event == 0
+      ind3 <- Time <= Thoriz & event == 0
       if (sum(ind1) < 5) {
         warning("there are fewer than 5 subjects with an event in the interval [",
                 Tstart, ", ", Thoriz, ").\n")
@@ -1352,6 +1351,7 @@ tvMetric.default <- function(object, Time, event, LT_Time = NULL, Tstart,
                              decision_threshold = NULL, Thoriz = NULL, Dt = NULL,
                              type_weights = c("model-based", "IPCW"),
                              preds_MB = NULL, opt_interv = c(1, 500), name_model = NULL, ...) {
+  metric <- match.arg(metric)
   if (is.null(Thoriz) && is.null(Dt)) {
     stop("either 'Thoriz' or 'Dt' must be non null.\n")
   }
@@ -1433,8 +1433,8 @@ tvMetric.default <- function(object, Time, event, LT_Time = NULL, Tstart,
   type_weights <- match.arg(type_weights)
   if(type_weights == "model-based" && is.null(preds_MB))
     stop("'preds_MB' must be non-null when the 'model-based' estimator is used")
-  if(type_weights == "model_based" && length(preds_MB) != length(Time))
-    stop("When the 'model_based' estimator is used, 'preds_MB' must have the same length as 'preds', 'Time', 'event' and 'LT_Time'.")
+  if(type_weights == "model-based" && length(preds_MB) != length(Time))
+    stop("When the 'model-based' estimator is used, 'preds_MB' must have the same length as 'preds', 'Time', 'event' and 'LT_Time'.")
   mtrc <- function (Thoriz) {
     test <- LT_Time <= Tstart & Time > Tstart & Time < Thoriz & event == 1
     if (!any(test)) {
@@ -1451,18 +1451,18 @@ tvMetric.default <- function(object, Time, event, LT_Time = NULL, Tstart,
     event <- event[nr]
     preds <- preds[nr]
     # subjects who had the event before Thoriz
-    ind1 <- Time < Thoriz & event == 1
+    ind1 <- Time <= Thoriz & event == 1
     # subjects who had the event after Thoriz
     ind2 <- Time > Thoriz
     # subjects who were censored in the interval (Tstart, Thoriz)
-    ind3 <- Time < Thoriz & event == 0
+    ind3 <- Time <= Thoriz & event == 0
     if (sum(ind1) < 5) {
       warning("there are fewer than 5 subjects with an event in the interval [",
               Tstart, ", ", Thoriz, ").\n")
     }
     if (type_weights == "IPCW") {
-      cens_data <- data.frame(LT_Time = LT_Time, Time = Time, cens_ind = 1 - event) #!
-      censoring_dist <- survfit(Surv(LT_Time, Time, cens_ind) ~ 1, data = cens_data) #!
+      cens_data <- data.frame(LT_Time = LT_Time, Time = Time, cens_ind = 1 - event) 
+      censoring_dist <- survfit(Surv(LT_Time, Time, cens_ind) ~ 1, data = cens_data) 
       weights <- numeric(length(Time))
       ss <- summary(censoring_dist, times = Time[ind1])
       weights[ind1] <- 1 / ss$surv[match(ss$time, Time[ind1])]
@@ -1582,17 +1582,17 @@ tvMetric.jm <-
     time_var <- object$model_info$var_names$time_var
     Time_var <- object$model_info$var_names$Time_var
     TTime_var <- if (length(Time_var) > 1) Time_var[2L] else Time_var
-    TTime0_var <- if (length(Time_var) > 1) Time_var[1L] else NULL #!
+    TTime0_var <- if (length(Time_var) > 1) Time_var[1L] else NULL 
     event_var <- object$model_info$var_names$event_var
-    if(!is.null(TTime0_var)) { #!
+    if(!is.null(TTime0_var)) { 
       LT_bool <- any(tapply(object$model_data$dataS[[TTime0_var]],
                             object$model_data$dataS[[id_var]], min, na.rm = TRUE) > 0)
     } else {
       LT_bool <- FALSE
     }
-    LT_MS <- (object$model_info$type_censoring == "counting") & !(object$model_info$CR_MS) & LT_bool #!
+    LT_MS <- (object$model_info$type_censoring == "counting") & !(object$model_info$CR_MS) & LT_bool 
     if (object$model_info$CR_MS)
-      stop("Predictive performance metrics currently only work for (possibly left truncated) right censored data.") #!
+      stop("Predictive performance metrics currently only work for (possibly left truncated) right censored data.") 
     if (is.null(newdata[[id_var]]))
       stop("cannot find the '", id_var, "' variable in newdata.", sep = "")
     if (is.null(newdata[[time_var]]))
@@ -1603,7 +1603,7 @@ tvMetric.jm <-
     if (is.null(newdata[[event_var]]))
       stop("cannot find the '", event_var, "' variable in newdata.", sep = "")
     newdata <- newdata[newdata[[TTime_var]] > Tstart, ]
-    if(LT_MS) newdata <- newdata[newdata[[TTime0_var]] <= Tstart, ] #!
+    if(LT_MS) newdata <- newdata[newdata[[TTime0_var]] <= Tstart, ] 
     newdata <- newdata[newdata[[time_var]] <= Tstart, ]
     if (!nrow(newdata)) {
       stop("there are no data on subjects who had an observed event time after Tstart ",
@@ -1617,11 +1617,11 @@ tvMetric.jm <-
     }
     id <- newdata[[id_var]]
     Time <- newdata[[TTime_var]]
-    Time0 <- if(LT_MS) newdata[[TTime0_var]] else rep(0, length(Time)) #!
+    Time0 <- if(LT_MS) newdata[[TTime0_var]] else rep(0, length(Time)) 
     event <- newdata[[event_var]]
     f <- factor(id, levels = unique(id))
     Time <- tapply(Time, f, tail, 1L)
-    Time0 <- tapply(Time0, f, tail, 1L) #!
+    Time0 <- tapply(Time0, f, tail, 1L) 
     event <- tapply(event, f, tail, 1L)
     names(Time) <- names(Time0) <- names(event) <- as.character(unique(id))
     newdata2 <- newdata
@@ -1855,7 +1855,7 @@ decision_curves <- function (object, ...) {
 
 decision_curves.default <-
   function (object, Time, event, LT_Time = NULL, Tstart,
-            decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 51),
+            decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 500),
             type = c("EC", "weightedEC", "NB"),
             shape1 = NULL, shape2 = NULL, mod = NULL, interv = NULL, mass = 0.95,
             Thoriz = NULL, Dt = NULL, type_weights = c("model-based", "IPCW"),
@@ -1924,8 +1924,8 @@ decision_curves.default <-
       stop("'preds', 'Time', 'event' and 'LT_Time' must have the same length")
     if(type_weights == "model-based" && is.null(preds_MB))
       stop("'preds_MB' must be non-null when the 'model-based' estimator is used")
-    if(type_weights == "model_based" && length(preds_MB) != length(Time))
-      stop("When the 'model_based' estimator is used, 'preds_MB' must have the same length as 'preds', 'Time', 'event' and 'LT_Time'.")
+    if(type_weights == "model-based" && length(preds_MB) != length(Time))
+      stop("When the 'model-based' estimator is used, 'preds_MB' must have the same length as 'preds', 'Time', 'event' and 'LT_Time'.")
     if(type == "NB"){
       loss <- function(pi, di, c) as.numeric(pi > c) * (di - ((1 - di) * (c)) / (1-c))
       loss_all <- function(di, c) di - (1 - di) * (c / (1 - c))
@@ -1946,11 +1946,11 @@ decision_curves.default <-
       event <- event[nr]
       preds <- preds[nr]
       # subjects who had the event before Thoriz
-      ind1 <- Time < Thoriz & event == 1
+      ind1 <- Time <= Thoriz & event == 1
       # subjects who had the event after Thoriz
       ind2 <- Time > Thoriz
       # subjects who were censored in the interval (Tstart, Thoriz)
-      ind3 <- Time < Thoriz & event == 0
+      ind3 <- Time <= Thoriz & event == 0
       if (sum(ind1) < 5) {
         warning("there are fewer than 5 subjects with an event in the interval [",
                 Tstart, ", ", Thoriz, ").\n")
@@ -2019,13 +2019,13 @@ decision_curves.default <-
       if(type == "weightedEC") {
         iwecs[1] <- tvMetric(preds, Time = Time, event = event, LT_Time = LT_Time, Tstart = Tstart,
                              metric = "IWEC", shape1 = shape1, shape2 = shape2, Thoriz = Thoriz,
-                             type_weights = type_weights, preds_MB = preds_MB, opt_interv)$metric
+                             type_weights = type_weights, preds_MB = preds_MB[nr], opt_interv = opt_interv)$metric
         iwecs[2] <- tvMetric(rep(1, length(Time)), Time = Time, event = event, LT_Time = LT_Time, Tstart = Tstart,
                              metric = "IWEC", shape1 = shape1, shape2 = shape2, Thoriz = Thoriz,
-                             type_weights = type_weights, preds_MB = preds_MB, opt_interv)$metric
+                             type_weights = type_weights, preds_MB = preds_MB[nr], opt_interv = opt_interv)$metric
         iwecs[3] <- tvMetric(rep(0, length(Time)), Time = Time, event = event, LT_Time = LT_Time, Tstart = Tstart,
                              metric = "IWEC", shape1 = shape1, shape2 = shape2, Thoriz = Thoriz,
-                             type_weights = type_weights, preds_MB = preds_MB, opt_interv)$metric
+                             type_weights = type_weights, preds_MB = preds_MB[nr], opt_interv = opt_interv)$metric
       }
       list(metric_c = res, nr = nr, ind1 = ind1, ind2 = ind2, ind3 = ind3, iwecs = iwecs)
     }
@@ -2047,13 +2047,15 @@ decision_curves.default <-
 
 decision_curves.jm <-
   function (object, newdata, Tstart,
-            decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 51),
+            decision_threshold_range = seq(0 + 1e-06, 1 - 1e-06, length.out = 500),
             type = c("EC", "weightedEC", "NB"),
             shape1 = NULL, shape2 = NULL, mod = NULL, interv = NULL, mass = 0.95,
             Thoriz = NULL, Dt = NULL,
             type_weights = c("model-based", "IPCW"), opt_interv = c(1, 500), ...) {
     if (!inherits(object, "jm"))
       stop("Use only with 'jm' objects.\n")
+    if (object$model_info$CR_MS)
+      stop("Predictive performance metrics currently only work for (possibly left truncated) right censored data.") 
     if (!is.data.frame(newdata) || nrow(newdata) == 0)
       stop("'newdata' must be a data.frame with more than one rows.\n")
     newdata_original <- newdata
@@ -2112,7 +2114,7 @@ decision_curves.jm <-
     time_var <- object$model_info$var_names$time_var
     Time_var <- object$model_info$var_names$Time_var
     TTime_var <- if (length(Time_var) > 1) Time_var[2L] else Time_var
-    TTime0_var <- if (length(Time_var) > 1) Time_var[1L] else NULL #!
+    TTime0_var <- if (length(Time_var) > 1) Time_var[1L] else NULL 
     event_var <- object$model_info$var_names$event_var
     type_censoring <- object$model_info$type_censoring
     if (is.null(newdata[[id_var]]))
@@ -2128,10 +2130,10 @@ decision_curves.jm <-
     id <- newdata[[id_var]]
     id <- match(id, unique(id))
     newdata <- newdata[newdata[[TTime_var]] > Tstart, ]
-    if(type_censoring == "counting") newdata <- newdata[newdata[[TTime0_var]] <= Tstart, ] #!
+    if(type_censoring == "counting") newdata <- newdata[newdata[[TTime0_var]] <= Tstart, ] 
     newdata <- newdata[newdata[[time_var]] <= Tstart, ]
     Time <- newdata[[TTime_var]]
-    Time0 <- if(type_censoring == "counting") newdata[[TTime0_var]] else rep(0, length(Time)) #!
+    Time0 <- if(type_censoring == "counting") newdata[[TTime0_var]] else rep(0, length(Time)) 
     event <- newdata[[event_var]]
     if (!nrow(newdata))
       stop("there are no data on subjects who had an observed event time after Tstart ",
@@ -2170,11 +2172,11 @@ decision_curves.jm <-
       # number of subjects at risk
       nr <- length(Time)
       # subjects who had the event before Thoriz
-      ind1 <- Time < Thoriz & event == 1
+      ind1 <- Time <= Thoriz & event == 1
       # subjects who had the event after Thoriz
       ind2 <- Time > Thoriz
       # subjects who were censored in the interval (Tstart, Thoriz)
-      ind3 <- Time < Thoriz & event == 0
+      ind3 <- Time <= Thoriz & event == 0
       if (sum(ind1) < 5) {
         warning("there are fewer than 5 subjects with an event in the interval [",
                 Tstart, ", ", Thoriz, ").\n")
@@ -2407,16 +2409,16 @@ plot.decision_curves <- function(x, ...,
     }
     # integ_comp <- function(x, v) sum(diff(x) * (head(v, -1) + tail(v, -1)) / 2)
     if(num_models == 1) {
-      legend_iwec <- c(paste0(legend_names[1], " (IWEC = ", round(x$iwecs[1], 3), ")"),
-                       paste0(legend_names[2], " (IWEC = ", round(x$iwecs[2], 3), ")"),
-                       paste0(legend_names[3], " (IWEC = ", round(x$iwecs[3], 3), ")"))
+      legend_iwec <- c(paste0(legend_names[1], " (IWEC = ", sprintf("%.3f", x$iwecs[1]), ")"),
+                       paste0(legend_names[2], " (IWEC = ", sprintf("%.3f", x$iwecs[2]), ")"),
+                       paste0(legend_names[3], " (IWEC = ", sprintf("%.3f", x$iwecs[3]), ")"))
     } else {
       legend_models <- sapply(seq_len(num_models),
                               function(i) paste0(legend_names[i], " (IWEC = ",
-                                                 round(objects[[i]]$iwecs[1], 3), ")"))
+                                                 sprintf("%.3f", objects[[i]]$iwecs[1]), ")"))
       legend_iwec <- c(legend_models,
-                       paste0(legend_names[num_models + 1], " (IWEC = ", round(x$iwecs[2], 3), ")"),
-                       paste0(legend_names[num_models + 2], " (IWEC = ", round(x$iwecs[3], 3), ")")
+                       paste0(legend_names[num_models + 1], " (IWEC = ", sprintf("%.3f", x$iwecs[2]), ")"),
+                       paste0(legend_names[num_models + 2], " (IWEC = ", sprintf("%.3f", x$iwecs[3]), ")")
       )
     }
 
@@ -2496,7 +2498,9 @@ plot.decision_curves <- function(x, ...,
     plot(NA, type = "n", xlab = xlab, ylab = "Net benefit", main = main,
          xlim = xlim,
          ylim = ylim)
-    lines(x$decision_threshold_range, x$metric_c[[2]], lty = lty[num_models + 1],
+    metric_c_all <- x$metric_c[[2]]
+    metric_c_all[!is.finite(metric_c_all) | metric_c_all < par("usr")[3]] <- NA
+    lines(x$decision_threshold_range, metric_c_all, lty = lty[num_models + 1],
           col = col[num_models + 1], lwd = lwd[num_models + 1])
     lines(x$decision_threshold_range, x$metric_c[[3]], lty = lty[num_models + 2],
           col = col[num_models + 2], lwd = lwd[num_models + 2])
