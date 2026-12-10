@@ -175,20 +175,20 @@ msmodel <- coxph(Surv(Tstart, Tstop, status) ~ X:strata(transition),
                  data = df_surv)
 ```
 
-Finally, to fit the joint model, we simply run:
+Finally, to fit the joint model, we run:
 
 ``` r
 
 jm_ms_model <- 
     jm(msmodel, mixedmodel, time_var = "time", base_hazard = rep("weibull", 3), 
-       functional_forms = ~ value(y):transition, n_iter = 6000L, n_burnin = 1500L)
+       functional_forms = ~ value(y):transition, n_iter = 7000L, n_burnin = 1500L)
 
 summary(jm_ms_model)
 #> 
 #> Call:
 #> JMbayes2::jm(Surv_object = msmodel, Mixed_objects = mixedmodel, 
 #>     time_var = "time", functional_forms = ~value(y):transition, 
-#>     base_hazard = rep("weibull", 3), n_iter = 6000L, n_burnin = 1500L)
+#>     base_hazard = rep("weibull", 3), n_iter = 7000L, n_burnin = 1500L)
 #> 
 #> Data Descriptives:
 #> Number of groups: 1500       Number of events: 1784 (45.8%)
@@ -196,36 +196,36 @@ summary(jm_ms_model)
 #>   y: 11573
 #> 
 #>                  DIC     WAIC      LPML
-#> marginal    46920.62 46860.97 -23430.50
-#> conditional 49793.41 48869.63 -25595.21
+#> marginal    46917.79 46857.75 -23428.89
+#> conditional 49789.78 48865.49 -25599.92
 #> 
 #> Random-effects covariance matrix:
 #>                     
 #>        StdDev   Corr
-#> (Intr) 1.0575 (Intr)
-#> time   0.5614 0.2096
+#> (Intr) 1.0582 (Intr)
+#> time   0.5612 0.2093
 #> 
 #> Survival outcome:
-#>                          Mean  StDev    2.5%  97.5%     P   Rhat
-#> X:strata(transition)1  0.4382 0.0694  0.3013 0.5761 0.000 1.0078
-#> X:strata(transition)2 -0.2403 0.1368 -0.5042 0.0201 0.076 1.0059
-#> X:strata(transition)3  0.5708 0.0832  0.4064 0.7359 0.000 1.0189
-#> value(y):transition1   0.5286 0.0196  0.4915 0.5682 0.000 1.0947
-#> value(y):transition2   0.3117 0.0385  0.2392 0.3878 0.000 1.0168
-#> value(y):transition3   0.2678 0.0196  0.2300 0.3059 0.000 1.0634
+#>                          Mean  StDev    2.5%  97.5%      P   Rhat
+#> X:strata(transition)1  0.4411 0.0687  0.3079 0.5771 0.0000 1.0027
+#> X:strata(transition)2 -0.2375 0.1420 -0.5242 0.0336 0.0862 1.0030
+#> X:strata(transition)3  0.5785 0.0829  0.4111 0.7386 0.0000 1.0045
+#> value(y):transition1   0.5306 0.0205  0.4923 0.5742 0.0000 1.0833
+#> value(y):transition2   0.3107 0.0385  0.2357 0.3883 0.0000 1.0050
+#> value(y):transition3   0.2697 0.0193  0.2330 0.3092 0.0000 1.0079
 #> 
 #> Longitudinal outcome: y (family = gaussian, link = identity)
 #>                Mean  StDev    2.5%   97.5% P   Rhat
-#> (Intercept)  5.0059 0.0312  4.9447  5.0667 0 1.0005
-#> time        -0.1070 0.0165 -0.1391 -0.0741 0 1.0021
-#> sigma        0.9304 0.0071  0.9171  0.9447 0 1.0015
+#> (Intercept)  5.0061 0.0313  4.9455  5.0673 0 1.0002
+#> time        -0.1071 0.0165 -0.1394 -0.0744 0 1.0001
+#> sigma        0.9303 0.0071  0.9167  0.9443 0 1.0003
 #> 
 #> MCMC summary:
 #> chains: 3 
-#> iterations per chain: 6000 
+#> iterations per chain: 7000 
 #> burn-in per chain: 1500 
 #> thinning: 1 
-#> time: 1.1 min
+#> time: 1.3 min
 ```
 
 which differs from a default call to

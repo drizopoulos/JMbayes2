@@ -75,7 +75,7 @@ tvROC.jm <- function (object, newdata, Tstart, Thoriz = NULL, Dt = NULL,
   Time0 <- tapply(Time0, f, tail, 1L)
   event <- tapply(event, f, tail, 1L)
   names(Time) <- names(event) <- as.character(unique(id))
-  thrs <- seq(0, 1, length = 101)
+  thrs <- seq(0, 1, length = 1001)
   Check <- lapply(seq_len(ncol(qi_u_t)), function (i) outer(qi_u_t[, i], thrs, "<"))
   Check_mean <- outer(1 - preds$pred[preds$times > Tstart], thrs, "<")
   # outer(qi_u_t, thrs, "<")
@@ -145,7 +145,7 @@ tvROC.jm <- function (object, newdata, Tstart, Thoriz = NULL, Dt = NULL,
 }
 
 
-print.tvROC <- function (x, digits = 4, ...) {
+print.tvROC <- function (x, digits = 4, rows = 21, ...) {
   if (x$classObject == "jm") {
     cat("\n\tTime-dependent Sensitivity and Specificity for the Joint Model",
         x$nameObject)
@@ -171,9 +171,11 @@ print.tvROC <- function (x, digits = 4, ...) {
   xx[which.min(abs(x$thr - x$Youden))] <- "*"
   d[[" "]] <- xx
   d <- d[!is.na(d$SN) & !is.na(d$SP), ]
-  d <- d[!duplicated(d[c("SN", "SP")]), ]
+  d <- d[!duplicated(d[c("SN", "SP")]) | xx == "*", ]
   row.names(d) <- 1:nrow(d)
-  print(d, digits = digits)
+  ind <- sort(c(round(seq(1, nrow(d), length.out = rows - 1)),
+                which(d[[" "]] == "*")))
+  print(d[ind, ], digits = digits)
   cat("\n")
   invisible(x)
 }
@@ -1803,27 +1805,32 @@ print.tvMetric <- function (x, digits = 4, ...) {
   if (!inherits(x, "tvMetric"))
     stop("Use only with 'tvMetric' objects.\n")
   str <- switch(x$metric_type,
-                IWEC = paste0("IWEC with shape parameters ", round(x$metric_info[1], digits),
-                              " and ", round(x$metric_info[2], digits), ":"),
-                NB = paste0("NB with decision threshold ", round(x$metric_info, digits), ":"),
-                EC = paste0("EC with decision threshold ", round(x$metric_info, digits), ":"))
+                IWEC = paste0("Integrated Weighted Expected Cost\n\twith shape parameters ",
+                              sprintf("%.1f", x$metric_info[1]),
+                              " and ", sprintf("%.1f", x$metric_info[2]), ":"),
+                NB = paste0("Net Benefit with decision threshold ",
+                            round(x$metric_info, digits), ":"),
+                EC = paste0("Expected Cost with decision threshold ",
+                            round(x$metric_info, digits), ":"))
   if (x$classObject == "coxph") {
-    cat("\nPrediction Error for the Cox Model '", x$nameObject, "'",
+    cat("\nAccuracy Metric for the Cox Model '", x$nameObject, "'",
         sep = "")
     cat("\n\nEstimated", str, round(x$metric, digits))
   } else if(x$classObject == "jm") {
-    cat("\nPrediction Error for the Joint Model '", x$nameObject, "'",
+    cat("\nAccuracy Metric for the Joint Model '", x$nameObject, "'",
         sep = "")
     cat("\n\nEstimated", str, round(x$metric, digits))
   } else {
     if (x$LT_MS) {
-      cat("\nPrediction Error for the predictions '", x$nameObject[1], "'",
-          ", observed times '", x$nameObject[2], "'", ", event indicator '", x$nameObject[3], "'",
-          " and left-truncated times '", x$nameObject[4], "'",
+      cat("\nAccuracy Metric for the predictions '", x$nameObject[1], "'",
+          ",\n\tobserved times '", x$nameObject[2], "'", ", event indicator '",
+          x$nameObject[3], "'",
+          "\n\tand left-truncated times '", x$nameObject[4], "'",
           sep = "")
     } else {
-      cat("\nPrediction Error for the predictions '", x$nameObject[1], "'",
-          ", observed times '", x$nameObject[2], "'", " and event indicator '", x$nameObject[3], "'",
+      cat("\nAccuracy Metric for the predictions '", x$nameObject[1], "'",
+          ",\n\tobserved times '", x$nameObject[2], "'", " and event indicator '",
+          x$nameObject[3], "'",
           sep = "")
     }
     cat("\n\nEstimated", str, round(x$metric, digits))
@@ -1837,17 +1844,16 @@ print.tvMetric <- function (x, digits = 4, ...) {
       ", ", round(x$Thoriz, digits), "): ", x$ncens, sep = "")
   if (x$LT_MS) {
     cat("\nAccounting for left truncation and right censoring using ",
-        if (x$type_weights == "IPCW") "nonparametric inverse probability weights"
-        else "model-based weights", sep = "")
+        if (x$type_weights == "IPCW") "\n\tnonparametric inverse probability weights"
+        else "\n\tmodel-based weights", sep = "")
   } else {
     cat("\nAccounting for censoring using ",
-        if (x$type_weights == "IPCW") "inverse probability of censoring Kaplan-Meier weights"
+        if (x$type_weights == "IPCW") "\ninverse probability of censoring Kaplan-Meier weights"
         else "model-based weights", sep = "")
   }
   cat("\n\n")
   invisible(x)
 }
-
 
 decision_curves <- function (object, ...) {
   UseMethod("decision_curves")
@@ -1866,7 +1872,9 @@ decision_curves.default <-
     if (!is.null(Thoriz) && Thoriz <= Tstart) {
       stop("'Thoriz' must be larger than 'Tstart'.")
     }
-    if (length(decision_threshold_range) < 2 || any(decision_threshold_range <= 0) || any(decision_threshold_range >= 1))
+    if (length(decision_threshold_range) < 2 ||
+        any(decision_threshold_range <= 0) ||
+        any(decision_threshold_range >= 1))
       stop("Multiple thresholds are required and must be between 0 and 1.")
     if (is.null(Thoriz)) {
       Thoriz <- Tstart + Dt

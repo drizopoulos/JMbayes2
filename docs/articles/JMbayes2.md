@@ -59,34 +59,34 @@ summary(jointFit1)
 #>   log(serBilir): 1945
 #> 
 #>                  DIC     WAIC      LPML
-#> marginal    4360.329 5330.306 -3120.145
-#> conditional 3536.960 3356.698 -1914.927
+#> marginal    4366.988 5367.024 -2995.202
+#> conditional 3542.137 3360.334 -1928.831
 #> 
 #> Random-effects covariance matrix:
 #>                     
 #>        StdDev   Corr
-#> (Intr) 0.9993 (Intr)
-#> year   0.1834 0.4041
+#> (Intr) 1.0028 (Intr)
+#> year   0.1844 0.4087
 #> 
 #> Survival outcome:
-#>                         Mean  StDev    2.5%  97.5%     P   Rhat
-#> sexfemale            -0.1640 0.2702 -0.6738 0.4076 0.526 1.0022
-#> value(log(serBilir))  1.2418 0.0894  1.0698 1.4198 0.000 1.0089
+#>                         Mean  StDev    2.5%  97.5%    P   Rhat
+#> sexfemale            -0.1628 0.2721 -0.6623 0.4168 0.53 1.0014
+#> value(log(serBilir))  1.2536 0.0877  1.0859 1.4311 0.00 1.0250
 #> 
 #> Longitudinal outcome: log(serBilir) (family = gaussian, link = identity)
 #>                   Mean  StDev    2.5%   97.5%      P   Rhat
-#> (Intercept)     0.7223 0.1729  0.3841  1.0599 0.0000 1.0000
-#> year            0.2662 0.0380  0.1918  0.3409 0.0000 1.0013
-#> sexfemale      -0.2629 0.1843 -0.6249  0.1071 0.1553 1.0000
-#> year:sexfemale -0.0878 0.0400 -0.1663 -0.0076 0.0307 1.0015
-#> sigma           0.3467 0.0067  0.3338  0.3601 0.0000 1.0233
+#> (Intercept)     0.7216 0.1735  0.3749  1.0577 0.0002 1.0002
+#> year            0.2668 0.0384  0.1917  0.3437 0.0000 1.0010
+#> sexfemale      -0.2628 0.1849 -0.6235  0.1074 0.1553 1.0001
+#> year:sexfemale -0.0877 0.0407 -0.1683 -0.0083 0.0320 1.0010
+#> sigma           0.3470 0.0067  0.3341  0.3602 0.0000 1.0164
 #> 
 #> MCMC summary:
 #> chains: 3 
 #> iterations per chain: 3500 
 #> burn-in per chain: 500 
 #> thinning: 1 
-#> time: 14 sec
+#> time: 16 sec
 ```
 
 The output of the [`summary()`](https://rdrr.io/r/base/summary.html)
@@ -149,25 +149,22 @@ for the composite event. Ascites is a dichotomous outcome, and
 therefore, we fit a mixed-effects logistic regression model for it using
 the
 [`mixed_model()`](https://drizopoulos.github.io/JMbayes2/reference/sliced_model_generics.md)
-function from the **GLMMadaptive** package. The use of `||` in the
-`random` argument of
-[`mixed_model()`](https://drizopoulos.github.io/JMbayes2/reference/sliced_model_generics.md)
-specifies that the random intercepts and random slopes are assumed
-uncorrelated. In addition, the argument `which_independent` can be used
-to determine which longitudinal outcomes are to be assumed independent;
-here, as an illustration, we specify that the first (i.e., serum
-bilirubin) and second (i.e., prothrombin time) longitudinal outcomes are
-independent. To assume that all longitudinal outcomes are independent,
-we can use `jm(..., which_independent = "all")`. Because this joint
-model is more complex, we increase the number of MCMC iterations, the
-number of burn-in iterations, and the thinning per chain using the
-corresponding control arguments:
+function from the **GLMMadaptive** package. In addition, the argument
+`which_independent` can be used to determine which longitudinal outcomes
+are to be assumed independent; here, as an illustration, we specify that
+the first (i.e., serum bilirubin) and second (i.e., prothrombin time)
+longitudinal outcomes are independent. To assume that all longitudinal
+outcomes are independent, we can use
+`jm(..., which_independent = "all")`. Because this joint model is more
+complex, we increase the number of MCMC iterations, the number of
+burn-in iterations, and the thinning per chain using the corresponding
+control arguments:
 
 ``` r
 
 fm2 <- lme(prothrombin ~ year * sex, data = pbc2, random = ~ year | id)
 fm3 <- mixed_model(ascites ~ year + sex, data = pbc2,
-                   random = ~ year || id, family = binomial())
+                   random = ~ 1 | id, family = binomial())
 
 jointFit2 <- jm(CoxFit, list(fm1, fm2, fm3), time_var = "year",
                 which_independent = cbind(1, 2),
@@ -187,54 +184,53 @@ summary(jointFit2)
 #>   ascites: 1885
 #> 
 #>                  DIC     WAIC      LPML
-#> marginal    11670.79 13918.64 -7850.173
-#> conditional 12890.30 12618.74 -6829.707
+#> marginal    11742.42 12753.66 -6682.826
+#> conditional 12810.75 12501.97 -6734.081
 #> 
 #> Random-effects covariance matrix:
-#>                                                   
-#>        StdDev   Corr                              
-#> (Intr) 1.0011 (Intr)   year (Intr)    year  (Intr)
-#> year   0.1870 0.4485                              
-#> (Intr) 0.7606                                     
-#> year   0.3249               -0.0094               
-#> (Intr) 2.7283 0.5081 0.4677 0.3281  -0.0193       
-#> year   0.4710 0.4095 0.6679 -0.0562 0.3308        
+#>                                           
+#>        StdDev   Corr                      
+#> (Intr) 0.9983 (Intr)   year (Intr)    year
+#> year   0.1803 0.4389                      
+#> (Intr) 0.7670                             
+#> year   0.3194               -0.0228       
+#> (Intr) 2.6885 0.5421 0.7130 0.2593  0.1190
 #> 
 #> Survival outcome:
 #>                         Mean  StDev    2.5%  97.5%      P   Rhat
-#> sexfemale            -0.6516 0.3628 -1.3646 0.0573 0.0707 1.0227
-#> value(log(serBilir))  0.5053 0.1806  0.0918 0.8220 0.0187 1.0645
-#> value(prothrombin)   -0.0491 0.1255 -0.3163 0.1812 0.7197 1.0313
-#> value(ascites)        0.6012 0.1590  0.3630 0.9985 0.0000 1.0970
+#> sexfemale            -0.3976 0.3138 -0.9951 0.2177 0.2170 1.0031
+#> value(log(serBilir))  0.8589 0.1357  0.5782 1.1216 0.0000 1.0261
+#> value(prothrombin)    0.1240 0.0559  0.0081 0.2261 0.0377 1.0047
+#> value(ascites)        0.3290 0.0949  0.1607 0.5326 0.0000 1.0771
 #> 
 #> Longitudinal outcome: log(serBilir) (family = gaussian, link = identity)
-#>                   Mean  StDev    2.5%   97.5%     P   Rhat
-#> (Intercept)     0.6988 0.1664  0.3729  1.0254 0.000 1.0018
-#> year            0.2692 0.0353  0.2026  0.3402 0.000 1.0145
-#> sexfemale      -0.2404 0.1761 -0.5866  0.0994 0.174 1.0026
-#> year:sexfemale -0.0798 0.0365 -0.1508 -0.0093 0.025 1.0056
-#> sigma           0.3481 0.0067  0.3350  0.3616 0.000 1.0001
+#>                   Mean  StDev    2.5%   97.5%      P   Rhat
+#> (Intercept)     0.7295 0.1703  0.3903  1.0594 0.0000 0.9997
+#> year            0.2735 0.0368  0.2029  0.3464 0.0000 1.0006
+#> sexfemale      -0.2701 0.1809 -0.6241  0.0899 0.1323 0.9996
+#> year:sexfemale -0.0881 0.0391 -0.1667 -0.0135 0.0193 1.0017
+#> sigma           0.3488 0.0067  0.3356  0.3623 0.0000 1.0026
 #> 
 #> Longitudinal outcome: prothrombin (family = gaussian, link = identity)
 #>                   Mean  StDev    2.5%   97.5%      P   Rhat
-#> (Intercept)    10.9835 0.1697 10.6495 11.3137 0.0000 1.0004
-#> year            0.2108 0.0765  0.0644  0.3622 0.0073 1.0089
-#> sexfemale      -0.4402 0.1793 -0.7969 -0.0878 0.0133 1.0002
-#> year:sexfemale  0.0449 0.0801 -0.1120  0.1990 0.5587 1.0094
-#> sigma           1.0574 0.0201  1.0180  1.0980 0.0000 1.0011
+#> (Intercept)    10.9791 0.1713 10.6401 11.3211 0.0000 1.0005
+#> year            0.2234 0.0764  0.0755  0.3766 0.0030 0.9998
+#> sexfemale      -0.4324 0.1824 -0.7938 -0.0720 0.0177 1.0001
+#> year:sexfemale  0.0290 0.0805 -0.1292  0.1859 0.7107 1.0001
+#> sigma           1.0591 0.0205  1.0195  1.1002 0.0000 1.0034
 #> 
 #> Longitudinal outcome: ascites (family = binomial, link = logit)
 #>                Mean  StDev    2.5%   97.5%      P   Rhat
-#> (Intercept) -4.5182 0.7170 -5.9852 -3.1921 0.0000 1.0372
-#> year         0.6412 0.0758  0.4919  0.7903 0.0000 1.1858
-#> sexfemale   -0.5461 0.6665 -1.8009  0.8123 0.4063 1.0067
+#> (Intercept) -4.2309 0.6197 -5.4615 -3.0728 0.0000 1.0065
+#> year         0.4519 0.0530  0.3491  0.5548 0.0000 1.0106
+#> sexfemale   -0.6088 0.6034 -1.8064  0.5323 0.3113 0.9997
 #> 
 #> MCMC summary:
 #> chains: 3 
 #> iterations per chain: 12000 
 #> burn-in per chain: 2000 
 #> thinning: 5 
-#> time: 1.3 min
+#> time: 1.4 min
 ```
 
 The survival submodel output now contains the estimated coefficients for
@@ -273,8 +269,8 @@ this model is:
 ``` r
 
 fForms <- list(
-  "log(serBilir)" = ~ slope(log(serBilir)) + slope(log(serBilir)):sex,
-  "prothrombin"   = ~ JMbayes2::area(prothrombin)
+  "log(serBilir)" = ~ slope(log(serBilir)):sex,
+  "prothrombin" = ~ area(prothrombin)
 )
 
 jointFit3 <- update(jointFit2, functional_forms = fForms)
@@ -293,55 +289,54 @@ summary(jointFit3)
 #>   ascites: 1885
 #> 
 #>                  DIC     WAIC      LPML
-#> marginal    11677.49 12664.98 -7145.285
-#> conditional 12732.64 12433.87 -6714.379
+#> marginal    11787.72 12918.39 -6649.515
+#> conditional 12723.89 12419.93 -6662.220
 #> 
 #> Random-effects covariance matrix:
-#>                                                   
-#>        StdDev   Corr                              
-#> (Intr) 0.9970 (Intr)   year (Intr)    year  (Intr)
-#> year   0.1854 0.4539                              
-#> (Intr) 0.7517                                     
-#> year   0.3235               -0.0116               
-#> (Intr) 2.6165 0.5582 0.4572 0.3352  -0.0696       
-#> year   0.4440 0.4287 0.6814 -0.0643 0.3569        
+#>                                           
+#>        StdDev   Corr                      
+#> (Intr) 0.9798 (Intr)   year (Intr)    year
+#> year   0.1877 0.5560                      
+#> (Intr) 0.7679                             
+#> year   0.3203               -0.0308       
+#> (Intr) 2.7220 0.6462 0.7503 0.2068  0.1126
 #> 
 #> Survival outcome:
-#>                                   Mean  StDev    2.5%  97.5%      P   Rhat
-#> sexfemale                       0.2374 0.9255 -1.4933 2.0764 0.8293 1.0626
-#> slope(log(serBilir))            4.2736 2.3254 -0.1641 9.0609 0.0587 1.1095
-#> slope(log(serBilir)):sexfemale -3.8266 2.7833 -9.5928 1.2753 0.1470 1.1291
-#> JMbayes2::area(prothrombin)    -0.3192 0.2554 -0.8104 0.1607 0.2173 1.3097
-#> value(ascites)                  0.9859 0.2102  0.6436 1.4232 0.0000 1.4229
+#>                                   Mean  StDev    2.5%   97.5%      P   Rhat
+#> sexfemale                      -0.0533 0.8458 -1.5114  1.8152 0.8917 1.0094
+#> slope(log(serBilir)):sexmale    7.4865 2.4955  3.1349 13.1678 0.0010 1.0300
+#> slope(log(serBilir)):sexfemale  6.0769 1.8765  2.1844  9.8518 0.0050 1.0204
+#> area(prothrombin)               0.3136 0.1234  0.0652  0.5466 0.0160 1.0022
+#> value(ascites)                  0.4818 0.1411  0.2035  0.7653 0.0003 1.0137
 #> 
 #> Longitudinal outcome: log(serBilir) (family = gaussian, link = identity)
 #>                   Mean  StDev    2.5%   97.5%      P   Rhat
-#> (Intercept)     0.6675 0.1656  0.3440  0.9860 0.0003 1.0001
-#> year            0.2640 0.0341  0.1995  0.3332 0.0000 1.0117
-#> sexfemale      -0.2060 0.1750 -0.5449  0.1379 0.2407 1.0001
-#> year:sexfemale -0.0725 0.0347 -0.1420 -0.0054 0.0370 1.0103
-#> sigma           0.3483 0.0067  0.3353  0.3615 0.0000 1.0027
+#> (Intercept)     0.7197 0.1677  0.3916  1.0445 0.0000 1.0006
+#> year            0.2804 0.0369  0.2089  0.3542 0.0000 1.0016
+#> sexfemale      -0.2669 0.1775 -0.6153  0.0811 0.1380 1.0006
+#> year:sexfemale -0.0795 0.0388 -0.1564 -0.0030 0.0417 1.0006
+#> sigma           0.3515 0.0069  0.3381  0.3655 0.0000 1.0088
 #> 
 #> Longitudinal outcome: prothrombin (family = gaussian, link = identity)
 #>                   Mean  StDev    2.5%   97.5%      P   Rhat
-#> (Intercept)    10.9914 0.1705 10.6690 11.3229 0.0000 1.0031
-#> year            0.1913 0.0764  0.0395  0.3452 0.0097 1.0066
-#> sexfemale      -0.4496 0.1798 -0.8035 -0.1019 0.0093 1.0028
-#> year:sexfemale  0.0622 0.0799 -0.0947  0.2196 0.4357 1.0094
-#> sigma           1.0585 0.0204  1.0198  1.1001 0.0000 1.0100
+#> (Intercept)    10.9725 0.1707 10.6345 11.3092 0.0000 1.0001
+#> year            0.2263 0.0764  0.0718  0.3759 0.0057 1.0029
+#> sexfemale      -0.4237 0.1801 -0.7804 -0.0683 0.0197 0.9999
+#> year:sexfemale  0.0257 0.0803 -0.1333  0.1891 0.7490 1.0021
+#> sigma           1.0585 0.0206  1.0183  1.0996 0.0000 1.0023
 #> 
 #> Longitudinal outcome: ascites (family = binomial, link = logit)
 #>                Mean  StDev    2.5%   97.5%      P   Rhat
-#> (Intercept) -4.4702 0.6505 -5.7837 -3.2464 0.0000 1.0520
-#> year         0.6401 0.0704  0.5004  0.7827 0.0000 1.1036
-#> sexfemale   -0.4340 0.6365 -1.6702  0.8437 0.4843 1.0087
+#> (Intercept) -4.1845 0.6097 -5.4423 -3.0372 0.0000 1.0034
+#> year         0.4750 0.0522  0.3784  0.5798 0.0000 1.0135
+#> sexfemale   -0.6252 0.6029 -1.8127  0.5634 0.2903 1.0013
 #> 
 #> MCMC summary:
 #> chains: 3 
 #> iterations per chain: 12000 
 #> burn-in per chain: 2000 
 #> thinning: 5 
-#> time: 1.3 min
+#> time: 1.4 min
 ```
 
 As seen above, the `functional_forms` argument is a named list with
@@ -375,11 +370,11 @@ jointFit4 <- update(jointFit3, priors = list("penalty_alphas" = "horseshoe"))
 cbind("un-penalized" = unlist(coef(jointFit3)), 
       "penalized" = unlist(coef(jointFit4)))
 #>                                            un-penalized  penalized
-#> gammas.Mean                                   0.2374497 -0.5502744
-#> association.slope(log(serBilir))              4.2736269  2.1417693
-#> association.slope(log(serBilir)):sexfemale   -3.8265851 -0.8025063
-#> association.JMbayes2::area(prothrombin)      -0.3192189 -0.1688748
-#> association.value(ascites)                    0.9858689  0.8419852
+#> gammas.Mean                                 -0.05326779 -0.1707259
+#> association.slope(log(serBilir)):sexmale     7.48652502  6.2842336
+#> association.slope(log(serBilir)):sexfemale   6.07691289  5.2163420
+#> association.area(prothrombin)                0.31359397  0.2350919
+#> association.value(ascites)                   0.48177397  0.5454002
 ```
 
 Apart from the Horseshoe prior, the ridge prior is also provided.

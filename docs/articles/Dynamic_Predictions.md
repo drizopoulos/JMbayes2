@@ -231,7 +231,7 @@ within a three-year window. That is discriminating between patients who
 will get the event in the interval `(t0, t0 + Dt]`, (i.e., in our case
 T_j \in (5, 8\]) from patients who will survive at least 8 years (i.e.,
 T_j \> 8). The calculations are performed with the following call to
-[`tvROC()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md):
+[`tvROC()`](https://drizopoulos.github.io/JMbayes2/reference/tvROC.md):
 
 ``` r
 
@@ -245,75 +245,28 @@ roc
 #> Using information up to time: 5 (202 subjects still at risk)
 #> Accounting for censoring using model-based weights
 #> 
-#>    cut-off      SN      SP  
-#> 1     0.00 0.00000 1.00000  
-#> 2     0.04 0.01512 0.99822  
-#> 3     0.06 0.03596 0.99822  
-#> 4     0.08 0.03596 0.99172  
-#> 5     0.09 0.05680 0.98523  
-#> 6     0.10 0.07765 0.98523  
-#> 7     0.13 0.09849 0.98523  
-#> 8     0.14 0.13729 0.98434  
-#> 9     0.15 0.15062 0.98200  
-#> 10    0.18 0.15062 0.97550  
-#> 11    0.19 0.17146 0.97550  
-#> 12    0.21 0.19231 0.97550  
-#> 13    0.22 0.23399 0.97550  
-#> 14    0.24 0.27567 0.97550  
-#> 15    0.27 0.29651 0.97550  
-#> 16    0.29 0.31736 0.97550  
-#> 17    0.31 0.36025 0.96290  
-#> 18    0.32 0.38109 0.95640  
-#> 19    0.33 0.39042 0.95282  
-#> 20    0.34 0.41126 0.95282  
-#> 21    0.35 0.42264 0.94987  
-#> 22    0.39 0.44348 0.94987  
-#> 23    0.40 0.46432 0.94987  
-#> 24    0.42 0.48517 0.94987  
-#> 25    0.45 0.50601 0.94987  
-#> 26    0.47 0.52685 0.94987  
-#> 27    0.50 0.52685 0.94337  
-#> 28    0.51 0.54769 0.94337  
-#> 29    0.52 0.56853 0.94337  
-#> 30    0.53 0.56853 0.93688  
-#> 31    0.54 0.58938 0.93039  
-#> 32    0.60 0.58938 0.92390  
-#> 33    0.62 0.59505 0.91917  
-#> 34    0.63 0.59864 0.90731  
-#> 35    0.64 0.61949 0.90081  
-#> 36    0.65 0.64033 0.90081 *
-#> 37    0.66 0.64072 0.88146  
-#> 38    0.68 0.64647 0.87026  
-#> 39    0.69 0.65953 0.84836  
-#> 40    0.70 0.65953 0.84187  
-#> 41    0.71 0.65953 0.82888  
-#> 42    0.73 0.66484 0.81106  
-#> 43    0.74 0.67314 0.79417  
-#> 44    0.75 0.69399 0.78768  
-#> 45    0.76 0.72249 0.76409  
-#> 46    0.77 0.72320 0.75782  
-#> 47    0.78 0.72320 0.75133  
-#> 48    0.79 0.74495 0.73862  
-#> 49    0.80 0.74797 0.73307  
-#> 50    0.81 0.75039 0.70786  
-#> 51    0.82 0.77123 0.70786  
-#> 52    0.83 0.77123 0.70136  
-#> 53    0.84 0.77992 0.67810  
-#> 54    0.85 0.80076 0.67161  
-#> 55    0.86 0.82322 0.65912  
-#> 56    0.87 0.83087 0.60307  
-#> 57    0.88 0.83622 0.57228  
-#> 58    0.89 0.86153 0.54121  
-#> 59    0.90 0.88450 0.51590  
-#> 60    0.91 0.88677 0.45168  
-#> 61    0.92 0.90761 0.40623  
-#> 62    0.93 0.92846 0.36727  
-#> 63    0.94 0.97329 0.29034  
-#> 64    0.95 0.97467 0.25182  
-#> 65    0.96 0.97860 0.12968  
-#> 66    0.97 0.97860 0.09072  
-#> 67    0.98 0.99946 0.05177  
-#> 68    0.99 1.00000 0.00000
+#>     cut-off     SN      SP  
+#> 1     0.000 0.0000 1.00000  
+#> 9     0.124 0.1120 0.98301  
+#> 17    0.249 0.2576 0.97651  
+#> 25    0.337 0.4072 0.96476  
+#> 33    0.489 0.5336 0.95227  
+#> 41    0.651 0.6226 0.92160  
+#> 45    0.661 0.6434 0.90861 *
+#> 49    0.680 0.6468 0.88369  
+#> 57    0.713 0.6668 0.83794  
+#> 65    0.750 0.6823 0.79082  
+#> 73    0.812 0.7463 0.74582  
+#> 80    0.838 0.7720 0.70839  
+#> 88    0.871 0.8084 0.65480  
+#> 96    0.897 0.8172 0.57308  
+#> 104   0.912 0.8672 0.51073  
+#> 112   0.928 0.8887 0.42652  
+#> 120   0.940 0.9524 0.36194  
+#> 128   0.954 0.9764 0.26549  
+#> 136   0.965 0.9783 0.18162  
+#> 144   0.979 0.9788 0.09083  
+#> 152   0.994 1.0000 0.00000
 ```
 
 In the first line we define the event indicator as we did in the
@@ -325,7 +278,7 @@ the ROC curve, we use the corresponding
 ![](Dynamic_Predictions_files/figure-html/unnamed-chunk-14-1.png)
 
 The area under the ROC curve is calculated with the
-[`tvAUC()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`tvAUC()`](https://drizopoulos.github.io/JMbayes2/reference/tvAUC.md)
 function:
 
 ``` r
@@ -334,7 +287,7 @@ tvAUC(roc)
 #> 
 #>  Time-dependent AUC for the Joint Model jointFit
 #> 
-#> Estimated AUC:  0.823
+#> Estimated AUC:  0.8244
 #> At time: 8
 #> Using information up to time: 5 (202 subjects still at risk)
 #> Accounting for censoring using model-based weights
@@ -347,9 +300,9 @@ dataset as the one to fit the model, but, in principle, discrimination
 could be (better) assessed in another dataset.
 
 The
-[`tvROC()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`tvROC()`](https://drizopoulos.github.io/JMbayes2/reference/tvROC.md)
 and
-[`tvAUC()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`tvAUC()`](https://drizopoulos.github.io/JMbayes2/reference/tvAUC.md)
 functions also work for Cox regression models for right censored data.
 We compare the added value of using the longitudinal data compared to
 only using the baseline value of the markers,
@@ -362,7 +315,7 @@ tvAUC(baseline_Cox, newdata = pbc2.id, Tstart = t0, Dt = 3)
 #> 
 #>  Time-dependent AUC for the Cox Model baseline_Cox
 #> 
-#> Estimated AUC:  0.6736
+#> Estimated AUC:  0.6737
 #> At time: 8
 #> Using information up to time: 5 (202 subjects still at risk)
 #> Accounting for censoring using model-based weights
@@ -379,22 +332,22 @@ calibration_plot(jointFit, newdata = pbc2, Tstart = t0, Dt = 3)
 ![](Dynamic_Predictions_files/figure-html/unnamed-chunk-17-1.png)
 
 The syntax of the
-[`calibration_plot()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`calibration_plot()`](https://drizopoulos.github.io/JMbayes2/reference/calibration_plot.md)
 function is almost identical to that of
-[`tvROC()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md).
+[`tvROC()`](https://drizopoulos.github.io/JMbayes2/reference/tvROC.md).
 The kernel density estimation is of the estimated probabilities
 \pi_j(t + \Delta t \mid t) = \pi_j(8 \mid 5) for all individuals at risk
 at year `t0` in the data frame provided in the `newdata` argument. The
 grey shaded area represents the 95% pointwise confidence intervals of
 the predicted cumulative risks probabilities. Using the
-[`calibration_metrics()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`calibration_metrics()`](https://drizopoulos.github.io/JMbayes2/reference/calibration_plot.md)
 function we can also calculate metrics for the accuracy of predictions:
 
 ``` r
 
 calibration_metrics(jointFit, pbc2, Tstart = 5, Dt = 3)
-#>         ICI         E50         E90 
-#> 0.020676624 0.008193399 0.078628056
+#>        ICI        E50        E90 
+#> 0.02927189 0.02287159 0.07561525
 ```
 
 The ICI is the mean absolute difference between the observed and
@@ -402,7 +355,7 @@ predicted probabilities, E50 is the median absolute difference, and E90
 is the 90% percentile of the absolute differences. Finally, we calculate
 the Brier score as an overall measure of predictive performance. This is
 computed with the
-[`tvBrier()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`tvBrier()`](https://drizopoulos.github.io/JMbayes2/reference/tvBrier.md)
 function:
 
 ``` r
@@ -411,7 +364,7 @@ tvBrier(jointFit, newdata = pbc2, Tstart = t0, Dt = 3)
 #> 
 #> Prediction Error for the Joint Model 'jointFit'
 #> 
-#> Estimated Brier score: 0.1267
+#> Estimated Brier score: 0.124
 #> At time: 8
 #> For the 202 subjects at risk at time 5
 #> Number of subjects with an event in [5, 8): 40
@@ -430,7 +383,7 @@ tvBrier(jointFit, newdata = pbc2, Tstart = t0, Dt = 3, integrated = TRUE)
 #> 
 #> Prediction Error for the Joint Model 'jointFit'
 #> 
-#> Estimated Integrated Brier score: 0.0839
+#> Estimated Integrated Brier score: 0.0842
 #> In the time interval: [5, 8)
 #> For the 202 subjects at risk at time 5
 #> Number of subjects with an event in [5, 8): 40
@@ -439,7 +392,7 @@ tvBrier(jointFit, newdata = pbc2, Tstart = t0, Dt = 3, integrated = TRUE)
 ```
 
 Function
-[`tvBrier()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`tvBrier()`](https://drizopoulos.github.io/JMbayes2/reference/tvBrier.md)
 also works for Cox models, e.g.,
 
 ``` r
@@ -448,7 +401,7 @@ tvBrier(baseline_Cox, newdata = pbc2.id, Tstart = t0, Dt = 3, integrated = TRUE)
 #> 
 #> Prediction Error for the Cox Model 'baseline_Cox'
 #> 
-#> Estimated Integrated Brier score: 0.1163
+#> Estimated Integrated Brier score: 0.0983
 #> In the time interval: [5, 8)
 #> For the 202 subjects at risk at time 5
 #> Number of subjects with an event in [5, 8): 40
@@ -457,9 +410,9 @@ tvBrier(baseline_Cox, newdata = pbc2.id, Tstart = t0, Dt = 3, integrated = TRUE)
 ```
 
 The
-[`tvBrier()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`tvBrier()`](https://drizopoulos.github.io/JMbayes2/reference/tvBrier.md)
 and
-[`tvROC()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`tvROC()`](https://drizopoulos.github.io/JMbayes2/reference/tvROC.md)
 also implement inverse probability of censoring weights to account for
 censoring in the interval `(t0, t0 + Dt]` using the Kaplan-Meier
 estimate of the censoring distribution (however, see the note below):
@@ -471,7 +424,7 @@ tvBrier(jointFit, newdata = pbc2, Tstart = t0, Dt = 3, integrated = TRUE,
 #> 
 #> Prediction Error for the Joint Model 'jointFit'
 #> 
-#> Estimated Integrated Brier score: 0.0836
+#> Estimated Integrated Brier score: 0.0837
 #> In the time interval: [5, 8)
 #> For the 202 subjects at risk at time 5
 #> Number of subjects with an event in [5, 8): 40
@@ -501,7 +454,7 @@ tvBrier(jointFit, newdata = pbc2, Tstart = t0, Dt = 3, integrated = TRUE,
   manner on the history of the longitudinal outcomes. However, they
   require that the model is appropriately calibrated.
 - The calibration curve, produced by
-  [`calibration_plot()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md),
+  [`calibration_plot()`](https://drizopoulos.github.io/JMbayes2/reference/calibration_plot.md),
   and the calibration metrics, produced by `calibration_metrics())`, are
   calculated using the procedure described in [Austin et al.,
   2020](https://doi.org/10.1002/sim.8570).
@@ -519,7 +472,7 @@ cross-validation and the Bootstrap methods.
 
 Both testing and training datasets for both techniques can be created
 using the
-[`create_folds()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`create_folds()`](https://drizopoulos.github.io/JMbayes2/reference/create_folds.md)
 function. We start with cross-validation and split the `pbc2` database
 into five folds using the syntax:
 
@@ -531,7 +484,7 @@ CVdats <- create_folds(pbc2, V = 5, id_var = "id")
 The first argument for this function is the `data.frame` we wish to
 split into `V` folds. The argument `id_var` specifies the name of the
 subject’s id variable in this dataset. The output of
-[`create_folds()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`create_folds()`](https://drizopoulos.github.io/JMbayes2/reference/create_folds.md)
 is a list with two components named `"training"` and `"testing"`. Each
 component is another list with `V` data.frames.
 
@@ -618,7 +571,7 @@ average of the estimated Brier scores in the testing datasets:
 
 average_Brier <- mean(sapply(Brier_per_fold, "[[", "Brier"))
 average_Brier
-#> [1] 0.08633074
+#> [1] 0.08702336
 ```
 
 The calculation of the cross-validated estimate of the AUC at follow-up
@@ -639,7 +592,7 @@ parallel::stopCluster(cl)
 
 average_AUC <- mean(sapply(AUC_per_fold, "[[", "auc"))
 average_AUC
-#> [1] 0.818448
+#> [1] 0.823294
 ```
 
 #### Bootstrap
@@ -647,7 +600,7 @@ average_AUC
 We continue the illustration of internal validation in **JMbayes2**
 using the Bootstrap method. The training and testing datasets are again
 created with the
-[`create_folds()`](https://drizopoulos.github.io/JMbayes2/reference/accuracy.md)
+[`create_folds()`](https://drizopoulos.github.io/JMbayes2/reference/create_folds.md)
 function by specifying `method = "Bootstrap"`:
 
 ``` r
@@ -715,7 +668,7 @@ upward bias:
 ``` r
 
 0.368 * Brier_original$Brier + 0.632 * average_Brier_bootSamples
-#> [1] 0.08190476
+#> [1] 0.0824129
 ```
 
 We perform the same calculations also for the AUC:
@@ -733,7 +686,7 @@ average_AUC_bootSamples <- mean(sapply(AUC_per_bootSample, "[[", "auc"))
 AUC_original <- tvAUC(jointFit, newdata = pbc2, Tstart = t0, Dt = 3)
 
 0.368 * AUC_original$auc + 0.632 * average_AUC_bootSamples
-#> [1] 0.8167267
+#> [1] 0.8211497
 ```
 
 A 95% confidence interval for the AUC in the original sample can be
@@ -757,7 +710,7 @@ AUC_original
 #> 
 #>  Time-dependent AUC for the Joint Model jointFit
 #> 
-#> Estimated AUC:  0.8169
+#> Estimated AUC:  0.8227
 #> At time: 8
 #> Using information up to time: 5 (202 subjects still at risk)
 #> Accounting for censoring using model-based weights
@@ -765,5 +718,5 @@ AUC_original
 # 95% Bootstrap CI
 quantile(AUC_per_bootSample_training, probs = c(0.025, 0.975))
 #>      2.5%     97.5% 
-#> 0.7696276 0.8395893
+#> 0.7733559 0.8485963
 ```
