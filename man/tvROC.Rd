@@ -38,7 +38,7 @@ tvROC(object, newdata, Tstart, \dots)
 A list of class \code{tvROC} with components:
   \item{TP, FP, nTP, nFN, nTN, qSN, qSP, qOverall}{accuracy indexes.}
   \item{F1score, Youden}{numeric scalars with the optimal cut-point using the F1 score and the Youden index.}
-  \item{thr}{numeric vector of thresholds.}
+  \item{thrs}{numeric vector of thresholds.}
   \item{Tstart}{a copy of the \code{Tstart} argument.}
   \item{Thoriz}{a copy of the \code{Thoriz} argument.}
   \item{nr}{a numeric scalar denoting the number of subjects at risk at time \code{Tstart}.}
