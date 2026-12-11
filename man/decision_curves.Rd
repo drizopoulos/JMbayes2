@@ -57,7 +57,7 @@ decision_curves(object, \dots)
 
   \item{Tstart}{numeric scalar denoting the time point up to which longitudinal information is to be used to derive predictions.}
 
-  \item{decision_threshold_range}{a numeric vector containing the grid of decision threshdolds to be used in the decision curves. Default is \code{seq(0 + 1e-06, 1 - 1e-06, length.out = 500)}}
+  \item{decision_threshold_range}{a numeric vector containing the grid of decision thresholds to be used in the decision curves. Default is \code{seq(0 + 1e-06, 1 - 1e-06, length.out = 500)}}
 
   \item{Time, event, LT_Time}{numeric vectors that must be specified when using the default method to compute the metric by directly using a vector of predictions, observed times (\code{Time}), the event indicator (\code{event}) and (possibly) left-truncated times (\code{LT_Time}).}
 
@@ -71,7 +71,7 @@ decision_curves(object, \dots)
 
   \item{Dt}{numeric scalar denoting the length of the time interval of prediction; either \code{Dt} or \code{Thoriz} must be specified.}
 
-  \item{type_weights}{character string denoting the type of weights to use to account for censorting. Options are model-based (default) and inverse probability weighting (using the Kaplan-Meier estimate of the censoring distribution, and adjusting for left truncation if necessary).}
+  \item{type_weights}{character string denoting the type of weights to use to account for censoring. Options are model-based (default) and inverse probability weighting (using the Kaplan-Meier estimate of the censoring distribution, and adjusting for left truncation if necessary).}
 
   \item{preds_MB}{a numeric vector containing the model-based weights to be used for the individuals censored within (\code{Tstart}, \code{Thoriz}]. It must be specified when using the default method and the \code{model-based} estimator. The vector must have length equal to the number of individuals considered and must include non-missing elements only for the censored individuals.}
 
@@ -85,7 +85,7 @@ decision_curves(object, \dots)
 
   \item{legend_loc, legend_cex, legend_names}{graphical parameters for the legend displayed in the decision curve.}
 
-  \item{weight_function, weight_function_txt, weight_function_col}{graphical parameters controlling the display of the weight function when \code{type = "weightedEC"}. \code{weight_function} is a logical; should the weight function be displayed (default is \code{TRUE}). \code{weight_function_txt} is a logical; should the text in the weight function be displayed (default is \code{TRUE}). \code{weight_function_col} is the grapghical parameter for the color.}
+  \item{weight_function, weight_function_txt, weight_function_col}{graphical parameters controlling the display of the weight function when \code{type = "weightedEC"}. \code{weight_function} is a logical; should the weight function be displayed (default is \code{TRUE}). \code{weight_function_txt} is a logical; should the text in the weight function be displayed (default is \code{TRUE}). \code{weight_function_col} is the graphical parameter for the color.}
 }
 \details{
 The beta family of weight functions is consdiered for the weighted expectec cost. It is defined by the two-parameter form \eqn{w(c;\text{shape1}, \text{shape2})=c^{\text{shape1}-1}(1-c)^{\text{shape2}-1}/B(\text{shape1}, \text{shape2})}, where \eqn{\text{shape1}, \text{shape2}\geq 0} are shape parameters and \eqn{B(\text{shape1},\text{shape2})=1} if \eqn{\text{shape1}=\text{shape2}=0}, and otherwise denotes the beta function.
