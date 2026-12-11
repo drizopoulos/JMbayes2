@@ -180,7 +180,7 @@ tvIWEC(jm2, newdata = pbc2, Tstart = 6, Thoriz = 8,
        mod = 0.2, interv = c(0.125, 0.275))
 ```
 
-We can compare `jm1`, `jm2` as well as the default strategies with the weighted decision curve. In this case we consider a finer grid of decision thresholds to plot the decision curve.
+We can compare `jm1`, `jm2` as well as the default strategies with the weighted decision curve. In this case we consider a grid of 100 decision thresholds to plot the decision curve.
 
 ```{r}
 thr_rng <- seq(0.001, 0.999, length.out = 100)
