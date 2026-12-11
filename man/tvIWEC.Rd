@@ -127,7 +127,7 @@ sfit2_8 <- summary(survfit(CoxFit, newdata = pbc2.id[ind_censoring, ]),
 sfit_cens <- summary(survfit(CoxFit, newdata = pbc2.id[ind_censoring, ]),
                      times = pbc2.id$years[ind_censoring])
 preds_MB <- rep(NA, length(pbc2.id$years))
-preds_MB[ind_censoring] <- 1.0 - (as.matrix(sfit2_8$surv)[1L, ] / as.matrix(sfit_cens$surv)[1L, ])
+preds_MB[ind_censoring] <- 1.0 - as.numeric(as.matrix(sfit2_8$surv)[1L, ] / diag(as.matrix(sfit_cens$surv)))
 tvIWEC(predictions, Time = pbc2.id$years, event = pbc2.id$status2, LT_Time = pbc2.id$lt, 
        Tstart = 5, Dt = 3, type_weights = "model-based", preds_MB = preds_MB, 
        mod = 0.33, interv = c(0.125, 0.46), mass = 0.7)
