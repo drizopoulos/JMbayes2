@@ -57,7 +57,7 @@ decision_curves(object, \dots)
 
   \item{Tstart}{numeric scalar denoting the time point up to which longitudinal information is to be used to derive predictions.}
 
-  \item{decision_threshold_range}{a numeric vector containing the grid of decision threshdolds to be used in the decision curves. Default is \code{seq(0 + 1e-06, 1 - 1e-06, length.out = 51)}}
+  \item{decision_threshold_range}{a numeric vector containing the grid of decision threshdolds to be used in the decision curves. Default is \code{seq(0 + 1e-06, 1 - 1e-06, length.out = 500)}}
 
   \item{Time, event, LT_Time}{numeric vectors that must be specified when using the default method to compute the metric by directly using a vector of predictions, observed times (\code{Time}), the event indicator (\code{event}) and (possibly) left-truncated times (\code{LT_Time}).}
 
