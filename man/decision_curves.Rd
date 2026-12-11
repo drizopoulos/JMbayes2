@@ -85,7 +85,7 @@ decision_curves(object, \dots)
 
   \item{legend_loc, legend_cex, legend_names}{graphical parameters for the legend displayed in the decision curve.}
 
-  \item{weight_function, weight_function_txt, weight_function_col}{graphical parameters for the weight function displayed in the decision curve when types \code{EC} or \code{weightedEC} are used. \code{weight_function} is a logical; should the weight function be displayed (default is \code{TRUE}). \code{weight_function_txt} is a logical; should the text in the weight function be displayed (default is \code{TRUE}). \code{weight_function_col} is the grapghical parameter for the color.}
+  \item{weight_function, weight_function_txt, weight_function_col}{graphical parameters controlling the display of the weight function when \code{type = "weightedEC"}. \code{weight_function} is a logical; should the weight function be displayed (default is \code{TRUE}). \code{weight_function_txt} is a logical; should the text in the weight function be displayed (default is \code{TRUE}). \code{weight_function_col} is the grapghical parameter for the color.}
 }
 \details{
 The beta family of weight functions is consdiered for the weighted expectec cost. It is defined by the two-parameter form \eqn{w(c;\text{shape1}, \text{shape2})=c^{\text{shape1}-1}(1-c)^{\text{shape2}-1}/B(\text{shape1}, \text{shape2})}, where \eqn{\text{shape1}, \text{shape2}\geq 0} are shape parameters and \eqn{B(\text{shape1},\text{shape2})=1} if \eqn{\text{shape1}=\text{shape2}=0}, and otherwise denotes the beta function.
