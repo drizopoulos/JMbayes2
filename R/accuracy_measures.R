@@ -168,7 +168,7 @@ print.tvROC <- function (x, digits = 4, rows = 21, ...) {
   d <- data.frame("cut-off" = x$thrs, "SN" = x$TP, "SP" = 1 - x$FP,
                   check.names = FALSE, check.rows = FALSE)
   xx <- rep("", nrow(d))
-  xx[which.min(abs(x$thr - x$Youden))] <- "*"
+  xx[which.min(abs(x$thrs - x$Youden))] <- "*"
   d[[" "]] <- xx
   d <- d[!is.na(d$SN) & !is.na(d$SP), ]
   d <- d[!duplicated(d[c("SN", "SP")]) | xx == "*", ]
