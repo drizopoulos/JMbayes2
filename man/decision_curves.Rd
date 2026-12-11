@@ -139,17 +139,16 @@ dc_NB <- decision_curves(jointFit, newdata = pbc2, Tstart = 4, Dt = 3,
     type = "NB", cores = 1L)
 plot(dc_NB)
 
-# Considering the Cox model, the IPW approach for estimation and
-# shape parameters 12 and 38, we display the decision curve for the expected
-# cost, with the weight function at the top part of the plot
+# Unweighted expected-cost decision curve for the Cox model,
+# using inverse probability weighting (IPCW).
 dc_EC <- decision_curves(CoxFit, newdata = pbc2.id, Tstart = 2, Thoriz = 6,
-                         shape1 = 12, shape2 = 38, type_weights = "IPCW",
+                         type = "EC", type_weights = "IPCW",
                          cores = 1L)
-plot(dc_EC, legend_names = c("Cox model", "Treat all strategy", "Treat none strategy"))
+plot(dc_EC, legend_names = c("Cox model", "Treat all", "Treat none"))
 
 # We now display the weighted decision curve. The weight function is such that
 # the mode is 0.2, the interval of interest for the decision thresholds is
-# (0.1, 0.3) and the mass to be allocated within the interval is 0.85
+# (0.1, 0.3) and the mass to be allocated within the interval is 0.8
 dc_wEC <- decision_curves(jointFit, newdata = pbc2, Tstart = 4, Dt = 3,
                           mod = 0.2, interv = c(0.1, 0.3), mass = 0.8,
                           type = "weightedEC", cores = 1L)
