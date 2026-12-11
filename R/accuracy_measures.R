@@ -186,10 +186,13 @@ plot.tvROC <- function (x, legend = FALSE,
     plot(x$FP, x$TP, type = "l", xlab = xlab, ylab = ylab, ...)
     abline(a = 0, b = 1, lty = 3)
     optimal_cutoff <- match.arg(optimal_cutoff)
-    if (optimal_cutoff == "F1score")
-        abline(v = x$thrs[which.max(x$F1score)], lty = 3, lwd = 2, col = 2)
-    if (optimal_cutoff == "Youden")
+    if (optimal_cutoff == "F1score") {
+        idx <- which.min(abs(x$thrs - x$F1score))
+        abline(v = x$FP[idx], lty = 3, lwd = 2, col = 2)
+    }
+    if (optimal_cutoff == "Youden") {
         abline(v = x$thrs[which.max(x$TP - x$FP)], lty = 3, lwd = 2, col = 2)
+    }
     if (legend) {
         legend("bottomright", c(paste("At time:", round(x$Thoriz, 1), "\n"),
                                 paste("Using information up to time:",
