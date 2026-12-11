@@ -191,7 +191,8 @@ plot.tvROC <- function (x, legend = FALSE,
         abline(v = x$FP[idx], lty = 3, lwd = 2, col = 2)
     }
     if (optimal_cutoff == "Youden") {
-        abline(v = x$thrs[which.max(x$TP - x$FP)], lty = 3, lwd = 2, col = 2)
+        idx <- which.min(abs(x$thrs - x$Youden))
+        abline(v = x$FP[idx], lty = 3, lwd = 2, col = 2)
     }
     if (legend) {
         legend("bottomright", c(paste("At time:", round(x$Thoriz, 1), "\n"),
