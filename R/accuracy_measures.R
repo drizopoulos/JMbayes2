@@ -170,8 +170,8 @@ print.tvROC <- function (x, digits = 4, rows = 21, ...) {
   xx <- rep("", nrow(d))
   xx[which.min(abs(x$thrs - x$Youden))] <- "*"
   d[[" "]] <- xx
-  d <- d[!is.na(d$SN) & !is.na(d$SP), ]
-  d <- d[!duplicated(d[c("SN", "SP")]) | xx == "*", ]
+  d <- d[!is.na(d$SN) & !is.na(d$SP), , drop = FALSE]
+  d <- d[!duplicated(d[c("SN", "SP")]) | d[[" "]] == "*", , drop = FALSE]
   row.names(d) <- 1:nrow(d)
   ind <- sort(c(round(seq(1, nrow(d), length.out = rows - 1)),
                 which(d[[" "]] == "*")))
