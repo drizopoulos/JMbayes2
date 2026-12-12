@@ -2330,7 +2330,13 @@ plot.decision_curves <- function(x, ...,
   if ((sapply(objects, "[[", "type")[1] != "NB") && (length(unique(sapply(objects, "[[", "shape1"))) > 1))
     stop("All 'decision_curves' objects must have the same weight function.\n")
   if ((sapply(objects, "[[", "type")[1] != "NB") && (length(unique(sapply(objects, "[[", "shape2"))) > 1))
-    stop("All 'decision_curves' objects must have the same weight function.\n")
+    stop("All 'decision_curves' objects must have the same weight function.\n") 
+  if (num_models > 1L && 
+      any(vapply(objects[-1L], function(o) {
+          !identical(o$decision_threshold_range, x$decision_threshold_range)
+      }, logical(1)))) {
+    stop("All 'decision_curves' objects must have the same decision threshold grid.\n")
+  } 
   all_vals <- rapply(lapply(objects, "[[", "metric_c"), function(v) v)
   if(length(legend_names) != num_models + 2)
     stop("The length of 'legend_names' must be ", num_models + 2, ".\n")
