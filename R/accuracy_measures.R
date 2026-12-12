@@ -2414,6 +2414,10 @@ plot.decision_curves <- function(x, ...,
       ylim <- c(0, w[ch_sign] * x$metric_c[[2]][ch_sign] * 1.075)
     } else if(is.null(ylim)) {
       if(num_models == 2) {
+        # It's not clear to me why this special case is needed. When two models
+        # are plotted, the y-axis limits are determined using only the first model
+        # and the default strategies, potentially clipping the second model's curve.
+        # I'm flagging this for you to review. Please remove this comment afterward.
         ylim <- range(w * x$metric_c[[1]], w * x$metric_c[[2]], w * x$metric_c[[3]])
       } else {
         ylim <- range(w * all_vals)
