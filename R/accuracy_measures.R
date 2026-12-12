@@ -2505,7 +2505,12 @@ plot.decision_curves <- function(x, ...,
 
     if(is.null(ylim)) {
       if(num_models > 1) {
-        ylim <- c(min(x$metric_c[[1]]), max(x$metric_c[[1]], x$metric_c[[2]], x$metric_c[[3]]))
+        ylim <- c(min(x$metric_c[[1]]), max(x$metric_c[[1]], x$metric_c[[2]], x$metric_c[[3]]))          
+        # A similar issue occurs here: when multiple models are plotted,
+        # the y-axis limits are determined using only the first model and
+        # the default strategies, potentially clipping the curves of the
+        # other models. I'm flagging this for you to review.
+        # Please remove this comment afterward.
       } else {
         all_vals_models <- unlist(lapply(objects, function(y) y$metric_c[[1]]))
         ylim <- c(min(all_vals_models), max(all_vals))
