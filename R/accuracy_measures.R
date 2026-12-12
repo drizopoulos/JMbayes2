@@ -251,7 +251,7 @@ tvAUC.tvROC <- function (object, ...) {
 print.tvAUC <- function (x, digits = 4, ...) {
   if (!inherits(x, "tvAUC"))
     stop("Use only with 'tvAUC' objects.\n")
-  if (x$class == "jm")
+  if (x$classObject == "jm")
     cat("\n\tTime-dependent AUC for the Joint Model",  x$nameObject)
   else
     cat("\n\tTime-dependent AUC for the Cox Model",  x$nameObject)
