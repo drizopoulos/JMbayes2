@@ -1365,8 +1365,12 @@ tvMetric.default <- function(object, Time, event, LT_Time = NULL, Tstart,
     stop("'Thoriz' must be larger than 'Tstart'.")
   }
   if(metric == "IWEC") {
-    if ( (is.null(shape1) | is.null(shape2)) & (is.null(mod) | is.null(interv) | is.null(mass) ) ) {
-      stop("either 'shape1' and 'shape2', or 'mod', 'interv' and 'mass' must be non null.\n")
+    if (xor(is.null(shape1), is.null(shape2))) {
+        stop("'shape1' and 'shape2' must be provided together.")
+    }
+    if ( is.null(shape1) && 
+        (is.null(mod) || is.null(interv) || is.null(mass)) ) {
+        stop("either 'shape1' and 'shape2', or 'mod', 'interv' and 'mass' must be non null.\n")
     }
     if ( !is.null(shape1) & !is.null(shape2) ) {
       if ( shape1 < 0 || shape2 < 0 )
@@ -1536,9 +1540,13 @@ tvMetric.jm <-
       stop("'Thoriz' must be larger than 'Tstart'.")
     }
     if(metric == "IWEC") {
-      if ( (is.null(shape1) | is.null(shape2)) & (is.null(mod) | is.null(interv) | is.null(mass) ) ) {
-        stop("either 'shape1' and 'shape2', or 'mod', 'interv' and 'mass' must be non null.\n")
-      }
+        if (xor(is.null(shape1), is.null(shape2))) {
+            stop("'shape1' and 'shape2' must be provided together.")
+        }
+        if ( is.null(shape1) && 
+            (is.null(mod) || is.null(interv) || is.null(mass)) ) {
+            stop("either 'shape1' and 'shape2', or 'mod', 'interv' and 'mass' must be non null.\n")
+        }
       if ( !is.null(shape1) & !is.null(shape2) ) {
         if ( shape1 < 0 || shape2 < 0 )
           stop("shape1 and shape2 must be greater or equal to 0.\n")
