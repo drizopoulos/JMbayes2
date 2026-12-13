@@ -20,12 +20,12 @@ tvROC.coxph <-
     type_weights <- match.arg(type_weights)
     Tstart <- Tstart + 1e-06
     Thoriz <- Thoriz + 1e-06
-    mframe <- model.frame(object$terms, data = newdata)
+    mframe <- model.frame(object$terms, data = newdata, na.action = na.pass)
     Y <- model.response(mframe)
     Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop']
     Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start']
     newdata <- newdata[Time >= Tstart & Time0 <= Tstart, ]
-    mframe <- model.frame(object$terms, data = newdata)
+    mframe <- model.frame(object$terms, data = newdata, na.action = na.pass)
     Y <- model.response(mframe)
     Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop']
     Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start']
@@ -123,12 +123,12 @@ tvBrier.coxph <- function (object, newdata, Tstart, Thoriz = NULL, Dt = NULL,
     type_weights <- match.arg(type_weights)
     Tstart <- Tstart + 1e-06
     Thoriz <- Thoriz + 1e-06
-    mframe <- model.frame(object$terms, data = newdata)
+    mframe <- model.frame(object$terms, data = newdata, na.action = na.pass)
     Y <- model.response(mframe)
     Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop']
     Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start']
     newdata <- newdata[Time >= Tstart & Time0 <= Tstart, ]
-    mframe <- model.frame(object$terms, data = newdata)
+    mframe <- model.frame(object$terms, data = newdata, na.action = na.pass)
     Y <- model.response(mframe)
     Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop']
     Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start']
@@ -219,11 +219,11 @@ calibration_plot.coxph <-
     type_censoring <- object$model_info$type_censoring
     Tstart <- Tstart + 1e-06
     Thoriz <- Thoriz + 1e-06
-    mframe <- model.frame(object$terms, data = newdata)
+    mframe <- model.frame(object$terms, data = newdata, na.action = na.pass)
     Y <- model.response(mframe)
     Time <- Y[, 'time']
     newdata <- newdata[Time >= Tstart, ]
-    mframe <- model.frame(object$terms, data = newdata)
+    mframe <- model.frame(object$terms, data = newdata, na.action = na.pass)
     Y <- model.response(mframe)
     Time <- Y[, 'time']
     event <- Y[, 'status']
@@ -344,12 +344,12 @@ tvMetric.coxph <- function (object, newdata, Tstart,
   type_weights <- match.arg(type_weights)
   Tstart <- Tstart + 1e-06
   Thoriz <- Thoriz + 1e-06
-  mframe <- model.frame(object$terms, data = newdata)
+  mframe <- model.frame(object$terms, data = newdata, na.action = na.pass)
   Y <- model.response(mframe)
   Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop']
   Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start']
   newdata <- newdata[Time >= Tstart & Time0 <= Tstart, ]
-  mframe <- model.frame(object$terms, data = newdata)
+  mframe <- model.frame(object$terms, data = newdata, na.action = na.pass)
   Y <- model.response(mframe)
   Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop']
   Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start']
@@ -521,12 +521,12 @@ decision_curves.coxph <-
     type_weights <- match.arg(type_weights)
     Tstart <- Tstart + 1e-06
     Thoriz <- Thoriz + 1e-06
-    mframe <- model.frame(object$terms, data = newdata)
+    mframe <- model.frame(object$terms, data = newdata, na.action = na.pass)
     Y <- model.response(mframe)
     Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop'] 
     Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start'] 
     newdata <- newdata[Time >= Tstart & Time0 <= Tstart, ]
-    mframe <- model.frame(object$terms, data = newdata)
+    mframe <- model.frame(object$terms, data = newdata, na.action = na.pass)
     Y <- model.response(mframe)
     Time <- if(type_censoring == "right") Y[, 'time'] else Y[, 'stop'] 
     Time0 <- if(type_censoring == "right") rep(0, length(Time)) else Y[, 'start'] 
