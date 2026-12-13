@@ -291,7 +291,11 @@ tvMetric.coxph <- function (object, newdata, Tstart,
   if (!is.null(Thoriz) && Thoriz <= Tstart)
     stop("'Thoriz' must be larger than 'Tstart'.")
   if(metric == "IWEC") {
-    if ( (is.null(shape1) | is.null(shape2)) & (is.null(mod) | is.null(interv) | is.null(mass) ) ) {
+    if (xor(is.null(shape1), is.null(shape2))) {
+          stop("'shape1' and 'shape2' must be provided together.")
+    }
+    if ( is.null(shape1) && 
+        (is.null(mod) || is.null(interv) || is.null(mass)) ) {
       stop("either 'shape1' and 'shape2', or 'mod', 'interv' and 'mass' must be non null.\n")
     }
     if ( !is.null(shape1) & !is.null(shape2) ) {
