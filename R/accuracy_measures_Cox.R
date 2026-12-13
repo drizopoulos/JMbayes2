@@ -478,8 +478,13 @@ decision_curves.coxph <-
       Thoriz <- Tstart + Dt
     }
     type <- match.arg(type)
-    if ((type == "weightedEC") && ((is.null(shape1) || is.null(shape2)) && (is.null(mod) || is.null(interv) || is.null(mass) )) ) {
-      stop("If type is 'weightedEC', either 'shape1' and 'shape2', or 'mod', 'interv' and 'mass' must be non null.\n")
+    if (type == "weightedEC") { 
+        if (xor(is.null(shape1), is.null(shape2))) {
+            stop("'shape1' and 'shape2' must be provided together.")
+        }
+        if (is.null(shape1) && (is.null(mod) || is.null(interv) || is.null(mass)) ) {
+            stop("If type is 'weightedEC', either 'shape1' and 'shape2', or 'mod', 'interv' and 'mass' must be non null.\n")
+        }
     }
     if ( (type == "weightedEC") && (!is.null(shape1) && !is.null(shape2)) ) {
       if ( shape1 < 0 || shape2 < 0 )
