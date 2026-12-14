@@ -148,16 +148,14 @@ tvEC(jm2, newdata = pbc2, Tstart = 6, Thoriz = 8,
      decision_threshold = 0.2, type_weights = "IPCW")
 ```
 
-For the decision curve of the expected cost, by default the weight function is displayed to show the relative importance of all decision thresholds. So, let's assume that we want to assign a high relevance to the interval $c\in(0.125, 0.275)$, say `mass=0.95` (the default). The decision curve for the expected cost, including both `jm1` and `jm2` is:
+We can also compare the two joint models using unweighted expected-cost decision curves. These curves display the expected cost across decision thresholds without assigning different weights to individual thresholds. We evaluate both models using the IPCW estimator, together with the default strategies of treating all or no patients. The decision curve for the expected cost, including both `jm1` and `jm2` is:
 
 ```{r}
 dc_ec1 <- decision_curves(jm1, newdata = pbc2, Tstart = 6, Dt = 2, 
-                          type_weights = "IPCW", mod = 0.2, 
-                          interv = c(0.125, 0.275))
+                          type_weights = "IPCW", type = "EC")
 
 dc_ec2 <- decision_curves(jm2, newdata = pbc2, Tstart = 6, Dt = 2, 
-                          type_weights = "IPCW", mod = 0.2, 
-                          interv = c(0.125, 0.275))
+                          type_weights = "IPCW", type = "EC")
 
 plot(dc_ec1, dc_ec2, legend_names = c("JM1 (serBilir)", "JM2 (prothrombin)", 
                                       "Treat all", "Treat none"),
@@ -166,7 +164,7 @@ plot(dc_ec1, dc_ec2, legend_names = c("JM1 (serBilir)", "JM2 (prothrombin)",
 
 We observe that the joint model using the serum bilirubin overcomes the default strategies for thresholds from $0$ to $0.6$. The joint model using the prothrombin is just improving the default strategies within $(0.18, 0.4)$, approximately.
 
-We can compute the IWEC for both joint models, using the weight function above. For the first joint model (the one using `serBilir`):
+To obtain an integrated summary of performance that accounts for the relative clinical importance of different decision thresholds, we compute the IWEC for both joint models. We use a beta weight function with mode $0.2$, assigning $95\%$ of its mass to the interval $(0.125, 0.275)$.
 
 ```{r}
 tvIWEC(jm1, newdata = pbc2, Tstart = 6, Thoriz = 8, 

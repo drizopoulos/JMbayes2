@@ -2395,9 +2395,14 @@ plot.decision_curves <- function(x, ...,
 
 
   if(x$type == "EC") {
-    if(is.null(ylim)) {
-      ch_sign <- which(diff(sign(x$metric_c[[2]] - x$metric_c[[3]])) != 0)[1]
-      ylim <- c(0, x$metric_c[[2]][ch_sign] * 1.1)
+    if (is.null(ylim)) {
+      ch_sign <- which(diff(sign(x$metric_c[[2]] -
+                                   x$metric_c[[3]])) != 0)[1]
+      if (is.na(ch_sign)) {
+        ylim <- range(c(0, all_vals), finite = TRUE)
+      } else {
+        ylim <- c(0, x$metric_c[[2]][ch_sign] * 1.1)
+      }
     }
     plot(NA, type = "n", xlab = xlab, ylab = ylab, main = main,
          xlim = xlim, ylim = ylim)
@@ -2433,21 +2438,13 @@ plot.decision_curves <- function(x, ...,
       w <- dbeta(x$decision_threshold_range, shape1 = x$shape1, shape2 = x$shape2)
       w_line <- dbeta(seq(0, 1, length.out = 1000), shape1 = x$shape1, shape2 = x$shape2)
     }
-    if( is.null(ylim) && (x$shape1 <= 1 || x$shape2 <= 1)) {
-      ch_sign <- which(diff(sign(x$metric_c[[2]] - x$metric_c[[3]])) != 0)[1]
+    if (is.null(ylim) && (x$shape1 <= 1 || x$shape2 <= 1)) {
+      ch_sign <- which(diff(sign(x$metric_c[[2]] -
+                                   x$metric_c[[3]])) != 0)[1]
       ylim <- c(0, w[ch_sign] * x$metric_c[[2]][ch_sign] * 1.075)
-    } else if(is.null(ylim)) {
-      if(num_models == 2) {
-        # It's not clear to me why this special case is needed. When two models
-        # are plotted, the y-axis limits are determined using only the first model
-        # and the default strategies, potentially clipping the second model's curve.
-        # I'm flagging this for you to review. Please remove this comment afterward.
-        ylim <- range(w * x$metric_c[[1]], w * x$metric_c[[2]], w * x$metric_c[[3]])
-      } else {
-        ylim <- range(w * all_vals)
-      }
+    } else if (is.null(ylim)) {
+      ylim <- range(w * all_vals, finite = TRUE)
     }
-    # integ_comp <- function(x, v) sum(diff(x) * (head(v, -1) + tail(v, -1)) / 2)
     if(num_models == 1) {
       legend_iwec <- c(paste0(legend_names[1], " (IWEC = ", sprintf("%.3f", x$iwecs[1]), ")"),
                        paste0(legend_names[2], " (IWEC = ", sprintf("%.3f", x$iwecs[2]), ")"),
@@ -2464,6 +2461,7 @@ plot.decision_curves <- function(x, ...,
 
     if(weight_function) {
       org_par <- par(no.readonly = TRUE)
+      on.exit(par(org_par), add = TRUE)
       par(fig = c(0, 1, 0, 0.835), mar = c(5.1, 4.1, 4.1 - 4.1, 2.1))
       plot(NA, type = "n", xlab = xlab, ylab = "Weighted expected cost",
            main = main, xlim = xlim,
@@ -2527,18 +2525,10 @@ plot.decision_curves <- function(x, ...,
 
   } else if(x$type == "NB") {
 
-    if(is.null(ylim)) {
-      if(num_models > 1) {
-        ylim <- c(min(x$metric_c[[1]]), max(x$metric_c[[1]], x$metric_c[[2]], x$metric_c[[3]]))          
-        # A similar issue occurs here: when multiple models are plotted,
-        # the y-axis limits are determined using only the first model and
-        # the default strategies, potentially clipping the curves of the
-        # other models. I'm flagging this for you to review.
-        # Please remove this comment afterward.
-      } else {
-        all_vals_models <- unlist(lapply(objects, function(y) y$metric_c[[1]]))
-        ylim <- c(min(all_vals_models), max(all_vals))
-      }
+    if (is.null(ylim)) {
+      all_vals_models <- unlist(lapply(objects, function(y) y$metric_c[[1]]))
+      ylim <- c(min(c(0, all_vals_models[is.finite(all_vals_models)])),
+                max(c(0, all_vals[is.finite(all_vals)])))
     }
     plot(NA, type = "n", xlab = xlab, ylab = "Net benefit", main = main,
          xlim = xlim,
